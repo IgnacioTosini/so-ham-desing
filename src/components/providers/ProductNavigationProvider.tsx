@@ -14,7 +14,7 @@ interface ProductNavigationContextValue {
 }
 
 const ProductNavigationContext = createContext<ProductNavigationContextValue | null>(null);
-const MIN_TRANSITION_MS = 1000;
+const MIN_TRANSITION_MS = 2500;
 const NAVIGATION_TIMEOUT_MS = 18000;
 
 export function ProductNavigationProvider({ children }: { children: React.ReactNode }) {
