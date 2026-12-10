@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Cormorant_Garamond } from "next/font/google";
 import { getSiteUrl } from "@/utils/siteUrl";
+import { ProductNavigationProvider } from "@/components/providers/ProductNavigationProvider";
 import "./globals.css";
 
 const metadataBaseUrl = getSiteUrl();
@@ -64,7 +65,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="es" className={`${inter.variable} ${cormorantGaramond.variable}`}>
-      <body>{children}</body>
+      <body>
+        <ProductNavigationProvider>{children}</ProductNavigationProvider>
+      </body>
     </html>
   );
 }

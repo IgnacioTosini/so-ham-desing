@@ -6,6 +6,7 @@ import { requireAdminSession } from '@/lib/adminAuth';
 import { SharedDesignsClient } from '@/components/ui/shareDesignPage/SharedDesignsClient';
 import { ShareDesignItem } from '@/components/ui/shareDesignPage/shareDesignItem/ShareDesignItem';
 import { SmoothRouteLink } from '@/components/ui/SmoothRouteLink';
+import { AdminSearchableGrid } from '@/components/ui/pagination/AdminSearchableGrid';
 import './_adminDesignsPage.scss';
 
 export const metadata: Metadata = {
@@ -45,16 +46,17 @@ export default async function AdminDesignsPage() {
                     </header>
 
                     {designs.length > 0 ? (
-                        <div className="adminDesignsGrid">
-                            {designs.map((design) => (
-                                <ShareDesignItem
-                                    key={design.id}
-                                    design={design}
-                                    items={items}
-                                    canDelete
-                                />
-                            ))}
-                        </div>
+                        <AdminSearchableGrid
+                            className="adminDesignsGrid"
+                            itemLabel="diseños"
+                            placeholder="Buscar diseño por nombre..."
+                            emptyMessage="No hay diseños que coincidan con la búsqueda."
+                            entries={designs.map((design) => ({
+                                id: design.id,
+                                name: design.name,
+                                content: <ShareDesignItem design={design} items={items} canDelete />,
+                            }))}
+                        />
                     ) : (
                         <div className="adminDesignsEmpty">
                             <h2>No hay diseños guardados.</h2>

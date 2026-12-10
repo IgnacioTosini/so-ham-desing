@@ -1,18 +1,16 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { animateViewPiecesSection } from '@/components/animations/gsap';
+import { AnimatePresence, LayoutGroup, MotionConfig, motion } from 'motion/react';
 import { Title } from '@/components/ui/Title/Title';
 import { CompletedItem } from '@/components/ui/viewPieces/completedItem/CompletedItem';
-import { PieceType, Products } from '@/types';
+import { Pagination } from '@/components/ui/pagination/Pagination';
+import { useViewPieces, type ProductFilter } from '@/hooks/useViewPieces';
+import type { Products } from '@/types';
 import './_viewPieces.scss';
 
 interface ViewPiecesProps {
   products: Products;
 }
-
-type ProductFilter = 'ALL' | PieceType;
 
 const filterOptions: Array<{ id: ProductFilter; label: string }> = [
   { id: 'ALL', label: 'Todas' },
@@ -21,65 +19,120 @@ const filterOptions: Array<{ id: ProductFilter; label: string }> = [
 ];
 
 export const ViewPieces = ({ products }: ViewPiecesProps) => {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const [activeFilter, setActiveFilter] = useState<ProductFilter>('ALL');
-  const filteredProducts = useMemo(
-    () => products.filter((product) => activeFilter === 'ALL' || product.type === activeFilter),
-    [activeFilter, products]
-  );
-
-  const getFilterCount = (filter: ProductFilter) => {
-    if (filter === 'ALL') return products.length;
-    return products.filter((product) => product.type === filter).length;
-  };
-
-  useEffect(() => {
-    if (!sectionRef.current) return;
-
-    const ctx = gsap.context(() => {
-      animateViewPiecesSection(sectionRef.current!);
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
+  const {
+    activeFilter,
+    setActiveFilter,
+    searchTerm,
+    setSearchTerm,
+    filteredProducts,
+    visibleProducts,
+    currentPage,
+    pageCount,
+    setCurrentPage,
+    getFilterCount,
+  } = useViewPieces(products);
 
   return (
-    <div className='viewPieces' id='viewPieces' ref={sectionRef}>
-      <div className='viewPiecesContainer'>
-        <Title title={'Diseños ya hechos'} subTitle={'Piezas únicas, listas para encontrar a su persona.'} />
-        <div className="viewPiecesFilters" role="tablist" aria-label="Filtrar piezas">
-          {filterOptions.map((filter) => (
-            <button
-              key={filter.id}
-              type="button"
-              role="tab"
-              aria-selected={activeFilter === filter.id}
-              className={activeFilter === filter.id ? 'viewPiecesFilter isActive' : 'viewPiecesFilter'}
-              onClick={() => setActiveFilter(filter.id)}
-            >
-              <span>{filter.label}</span>
-              <strong>{getFilterCount(filter.id)}</strong>
-            </button>
-          ))}
-        </div>
-        <div className='viewPiecesItems'>
-          {products.length === 0 ? (
-            <div className="viewPiecesEmpty">
-              <p>No hay piezas disponibles en este momento.</p>
-              <span>Cuando haya nuevos diseños, van a aparecer acá.</span>
+    <div className='viewPieces' id='viewPieces' data-pagination-scroll-target>
+      <MotionConfig reducedMotion="user">
+        <div className='viewPiecesContainer'>
+          <motion.div
+            className="viewPiecesTitleMotion"
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.35 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <Title title={'Diseños ya hechos'} subTitle={'Piezas únicas, listas para encontrar a su persona.'} />
+          </motion.div>
+          <motion.div
+            className="viewPiecesControls"
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.42, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div className="viewPiecesFilters" role="tablist" aria-label="Filtrar piezas">
+              {filterOptions.map((filter) => (
+                <button
+                  key={filter.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeFilter === filter.id}
+                  className={activeFilter === filter.id ? 'viewPiecesFilter isActive' : 'viewPiecesFilter'}
+                  onClick={() => {
+                    setActiveFilter(filter.id);
+                    setCurrentPage(1);
+                  }}
+                >
+                  <span>{filter.label}</span>
+                  <strong>{getFilterCount(filter.id)}</strong>
+                </button>
+              ))}
             </div>
-          ) : filteredProducts.length === 0 ? (
-            <div className="viewPiecesEmpty">
-              <p>No hay piezas para este filtro.</p>
-              <span>Probá con otra categoría o volvé a ver todas.</span>
-            </div>
-          ) : (
-            filteredProducts.map((product) => (
-              <CompletedItem key={product.id} item={product} />
-            )))
-          }
+            <label className="viewPiecesSearch">
+              <span>Buscar por nombre</span>
+              <input
+                type="search"
+                value={searchTerm}
+                onChange={(event) => {
+                  setSearchTerm(event.target.value);
+                  setCurrentPage(1);
+                }}
+                placeholder="Ej. Collar de cuarzo rosa"
+                aria-label="Buscar diseños por nombre"
+              />
+            </label>
+          </motion.div>
+          <div className='viewPiecesItems' data-pagination-list>
+            <LayoutGroup id="view-pieces-filter-results">
+              <AnimatePresence mode="popLayout" initial={false}>
+                {products.length === 0 ? (
+                  <motion.div key="no-products" className="viewPiecesEmpty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                    <p>No hay piezas disponibles en este momento.</p>
+                    <span>Cuando haya nuevos diseños, van a aparecer acá.</span>
+                  </motion.div>
+                ) : filteredProducts.length === 0 ? (
+                  <motion.div key="no-results" className="viewPiecesEmpty" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.18 }}>
+                    <p>No encontramos diseños con ese nombre.</p>
+                    <span>Probá con otra búsqueda o elegí una categoría diferente.</span>
+                  </motion.div>
+                ) : (
+                  visibleProducts.map((product) => (
+                    <motion.div
+                      key={product.id}
+                      className="viewPiecesCardMotion"
+                      layout="position"
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 18, scale: 0.97 }}
+                      transition={{
+                        opacity: { duration: 0.55 },
+                        y: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
+                        scale: { duration: 0.55 },
+                        layout: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+                      }}
+                    >
+                      <CompletedItem item={product} />
+                    </motion.div>
+                  ))
+                )}
+              </AnimatePresence>
+            </LayoutGroup>
+          </div>
+
+          {filteredProducts.length > 0 && (
+            <Pagination
+              currentPage={currentPage}
+              pageCount={pageCount}
+              pageSize={12}
+              totalItems={filteredProducts.length}
+              itemLabel="diseños"
+              onPageChange={setCurrentPage}
+            />
+          )}
         </div>
-      </div>
+      </MotionConfig>
     </div>
   )
 }

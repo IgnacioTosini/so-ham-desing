@@ -1,8 +1,8 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
-import gsap from 'gsap'
+import { useRef } from 'react'
 import { animateHeroSection } from '@/components/animations/gsap'
+import { useGsapContext } from '@/hooks/useGsapContext'
 import { scrollSection } from '@/utils'
 import { SmoothRouteLink } from '@/components/ui/SmoothRouteLink'
 import { IoPeopleOutline } from 'react-icons/io5'
@@ -11,15 +11,7 @@ import './_hero.scss'
 export const Hero = () => {
   const heroRef = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
-    if (!heroRef.current) return
-
-    const ctx = gsap.context(() => {
-      animateHeroSection(heroRef.current!)
-    }, heroRef)
-
-    return () => ctx.revert()
-  }, [])
+  useGsapContext(heroRef, animateHeroSection)
 
   return (
     <div className='hero' ref={heroRef}>

@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
+import { useRef } from 'react';
 import { animatePreviewListPage } from '@/components/animations/gsap';
+import { useGsapContext } from '@/hooks/useGsapContext';
 
 interface Props {
   children: React.ReactNode;
@@ -11,15 +11,7 @@ interface Props {
 export function SharedDesignsClient({ children }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    if (!containerRef.current) return;
-
-    const ctx = gsap.context(() => {
-      animatePreviewListPage(containerRef.current!);
-    }, containerRef);
-
-    return () => ctx.revert();
-  }, []);
+  useGsapContext(containerRef, animatePreviewListPage);
 
   return <div ref={containerRef}>{children}</div>;
 }

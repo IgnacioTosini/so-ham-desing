@@ -1,23 +1,15 @@
 "use client";
 
-import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
+import { useRef } from 'react';
 import { animateAboutBrandSection } from '@/components/animations/gsap';
+import { useGsapContext } from '@/hooks/useGsapContext';
 import { Title } from '@/components/ui/Title/Title';
 import './_aboutBrand.scss';
 
 export const AboutBrand = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    if (!sectionRef.current) return;
-
-    const ctx = gsap.context(() => {
-      animateAboutBrandSection(sectionRef.current!);
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
+  useGsapContext(sectionRef, animateAboutBrandSection);
 
   return (
     <div className='aboutBrand' ref={sectionRef} id='aboutBrand'>

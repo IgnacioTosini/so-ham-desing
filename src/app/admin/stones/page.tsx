@@ -3,6 +3,7 @@ import { getStones } from "@/actions/stone.action";
 import { requireAdminSession } from "@/lib/adminAuth";
 import StoneCard from "../../../components/stoneCard/StoneCard";
 import { SmoothRouteLink } from "@/components/ui/SmoothRouteLink";
+import { AdminSearchableGrid } from "@/components/ui/pagination/AdminSearchableGrid";
 import "./_adminStonePage.scss";
 
 export const metadata: Metadata = {
@@ -20,7 +21,7 @@ export default async function AdminStonesPage() {
 
     return (
         <div className="adminStonesPage">
-            <div className="adminStonesPageContainer">
+            <div className="adminStonesPageContainer" data-pagination-scroll-target>
                 <div className="adminPageHeader">
                     <div>
                         <span className="adminEyebrow">{stones.length} piedras cargadas</span>
@@ -30,15 +31,21 @@ export default async function AdminStonesPage() {
                     <SmoothRouteLink href="/admin/stones/new" className="adminPrimaryAction">Nueva piedra</SmoothRouteLink>
                 </div>
 
-                <div className="stoneListContainer">
-                    {stones.length === 0 ? (
-                        <p>No hay piedras disponibles. Agrega una nueva piedra para comenzar.</p>
-                    ) : (
-                        stones.map(stone => (
-                            <StoneCard key={stone.id} stone={stone} />
-                        ))
-                    )}
-                </div>
+                {stones.length === 0 ? (
+                    <p>No hay piedras disponibles. Agrega una nueva piedra para comenzar.</p>
+                ) : (
+                    <AdminSearchableGrid
+                        className="stoneListContainer"
+                        itemLabel="piedras"
+                        placeholder="Buscar piedra por nombre..."
+                        emptyMessage="No hay piedras que coincidan con la búsqueda."
+                        entries={stones.map((stone) => ({
+                            id: stone.id,
+                            name: stone.name,
+                            content: <StoneCard stone={stone} />,
+                        }))}
+                    />
+                )}
             </div>
         </div>
     );

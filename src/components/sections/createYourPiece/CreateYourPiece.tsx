@@ -1,8 +1,8 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
+import { useRef, useState } from 'react';
 import { animateCreateYourPieceSection } from '@/components/animations/gsap';
+import { useGsapContext } from '@/hooks/useGsapContext';
 import { Title } from '@/components/ui/Title/Title';
 import { PieceSelector } from '@/components/ui/createYourPiece/pieceSelector/PieceSelector';
 import { StoneItem } from '@/components/ui/createYourPiece/stoneItem/StoneItem';
@@ -21,15 +21,7 @@ export const CreateYourPiece = ({ stones }: CreateYourPieceProps) => {
   const [selectedStoneIds, setSelectedStoneIds] = useState<string[]>(stones[0] ? [stones[0].id] : []);
   const [selectedStoneNames, setSelectedStoneNames] = useState<string[]>(stones[0] ? [stones[0].name] : []);
 
-  useLayoutEffect(() => {
-    if (!sectionRef.current) return;
-
-    const ctx = gsap.context(() => {
-      animateCreateYourPieceSection(sectionRef.current!);
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
+  useGsapContext(sectionRef, animateCreateYourPieceSection);
 
   const toggleStoneSelection = (stoneId: string) => {
     setSelectedStoneIds((currentSelectedStoneIds) =>

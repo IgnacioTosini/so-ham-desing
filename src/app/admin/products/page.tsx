@@ -3,6 +3,7 @@ import { getProducts } from "@/actions/product.action";
 import { requireAdminSession } from "@/lib/adminAuth";
 import ProductCard from "../../../components/productCard/ProductCard";
 import { SmoothRouteLink } from "@/components/ui/SmoothRouteLink";
+import { AdminSearchableGrid } from "@/components/ui/pagination/AdminSearchableGrid";
 import "./_adminProductPage.scss";
 
 export const metadata: Metadata = {
@@ -20,7 +21,7 @@ export default async function AdminProductsPage() {
 
     return (
         <div className="adminProductsPage">
-            <div className="adminProductsPageContainer">
+            <div className="adminProductsPageContainer" data-pagination-scroll-target>
                 <div className="adminPageHeader">
                     <div>
                         <span className="adminEyebrow">{products.length} productos cargados</span>
@@ -30,15 +31,21 @@ export default async function AdminProductsPage() {
                     <SmoothRouteLink href="/admin/products/new" className="adminPrimaryAction">Nuevo producto</SmoothRouteLink>
                 </div>
 
-                <div className="productListContainer">
-                    {products.length === 0 ? (
-                        <p>No hay productos disponibles. Agrega un nuevo producto para comenzar.</p>
-                    ) : (
-                        products.map(product => (
-                            <ProductCard key={product.id} product={product} />
-                        ))
-                    )}
-                </div>
+                {products.length === 0 ? (
+                    <p>No hay productos disponibles. Agrega un nuevo producto para comenzar.</p>
+                ) : (
+                    <AdminSearchableGrid
+                        className="productListContainer"
+                        itemLabel="productos"
+                        placeholder="Buscar producto por nombre..."
+                        emptyMessage="No hay productos que coincidan con la búsqueda."
+                        entries={products.map((product) => ({
+                            id: product.id,
+                            name: product.name,
+                            content: <ProductCard product={product} />,
+                        }))}
+                    />
+                )}
             </div>
         </div>
     );

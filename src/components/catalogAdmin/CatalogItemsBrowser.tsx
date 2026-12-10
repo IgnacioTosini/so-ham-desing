@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { SmoothRouteLink } from "@/components/ui/SmoothRouteLink";
+import { usePagination } from "@/hooks/usePagination";
+import { Pagination } from "@/components/ui/pagination/Pagination";
 import CatalogItemCard, { type CatalogItemCardData } from "./CatalogItemCard";
 import "./_catalogAdmin.scss";
 
@@ -16,6 +18,8 @@ interface CatalogItemsBrowserProps {
     initialCategoryId?: string;
 }
 
+const normalize = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("es");
+
 export default function CatalogItemsBrowser({
     categories,
     items,
@@ -24,13 +28,17 @@ export default function CatalogItemsBrowser({
     const [selectedCategoryId, setSelectedCategoryId] = useState(
         categories.some((category) => category.id === initialCategoryId) ? initialCategoryId : undefined
     );
+    const [query, setQuery] = useState("");
 
     const filteredItems = useMemo(
-        () => selectedCategoryId
-            ? items.filter((item) => item.categoryId === selectedCategoryId)
-            : items,
-        [items, selectedCategoryId]
+        () => items.filter((item) => {
+            const matchesCategory = !selectedCategoryId || item.categoryId === selectedCategoryId;
+            const matchesName = !query.trim() || normalize(item.name).includes(normalize(query.trim()));
+            return matchesCategory && matchesName;
+        }),
+        [items, selectedCategoryId, query]
     );
+    const { currentPage, pageCount, pageItems, setCurrentPage, totalItems } = usePagination(filteredItems, 12);
 
     const selectCategory = (categoryId?: string) => {
         setSelectedCategoryId(categoryId);
@@ -74,12 +82,25 @@ export default function CatalogItemsBrowser({
                 ))}
             </nav>
 
+            <label className="adminSearchField">
+                <span>Buscar insumos</span>
+                <input
+                    type="search"
+                    value={query}
+                    onChange={(event) => setQuery(event.target.value)}
+                    placeholder="Buscar insumo por nombre..."
+                />
+            </label>
+            <p className="adminSearchCount" aria-live="polite">
+                {totalItems} {totalItems === 1 ? "insumo encontrado" : "insumos encontrados"}
+            </p>
+
             <div className="catalogItemGrid">
-                {filteredItems.length ? filteredItems.map((item) => (
+                {pageItems.length ? pageItems.map((item) => (
                     <CatalogItemCard item={item} key={item.id} />
                 )) : (
                     <div className="catalogEmptyPanel">
-                        <p>No hay insumos para este filtro.</p>
+                        <p>{query ? "No hay insumos que coincidan con la búsqueda y el filtro." : "No hay insumos para este filtro."}</p>
                         <SmoothRouteLink
                             href={selectedCategoryId
                                 ? `/admin/catalog-items/new?category=${selectedCategoryId}`
@@ -91,6 +112,15 @@ export default function CatalogItemsBrowser({
                     </div>
                 )}
             </div>
+            <Pagination
+                currentPage={currentPage}
+                pageCount={pageCount}
+                pageSize={12}
+                totalItems={totalItems}
+                itemLabel="insumos"
+                onPageChange={setCurrentPage}
+                variant="admin"
+            />
         </>
     );
 }

@@ -3,6 +3,7 @@ import { getCategories } from "@/actions/catalog.action";
 import { requireAdminSession } from "@/lib/adminAuth";
 import { SmoothRouteLink } from "@/components/ui/SmoothRouteLink";
 import CategoryCard from "@/components/catalogAdmin/CategoryCard";
+import { AdminSearchableGrid } from "@/components/ui/pagination/AdminSearchableGrid";
 import "@/components/catalogAdmin/_catalogAdmin.scss";
 
 export const metadata: Metadata = {
@@ -27,13 +28,19 @@ export default async function AdminCategoriesPage() {
                     <SmoothRouteLink href="/admin/categories/new" className="adminPrimaryAction">Nueva categoría</SmoothRouteLink>
                 </div>
 
-                <div className="catalogCategoryGrid">
-                    {categories.length ? categories.map((category) => (
-                        <CategoryCard category={category} key={category.id} />
-                    )) : (
-                        <div className="catalogEmptyPanel"><p>No hay categorías cargadas.</p></div>
-                    )}
-                </div>
+                {categories.length ? (
+                    <AdminSearchableGrid
+                        className="catalogCategoryGrid"
+                        itemLabel="categorías"
+                        placeholder="Buscar categoría por nombre..."
+                        emptyMessage="No hay categorías que coincidan con la búsqueda."
+                        entries={categories.map((category) => ({
+                            id: category.id,
+                            name: category.name,
+                            content: <CategoryCard category={category} />,
+                        }))}
+                    />
+                ) : <div className="catalogEmptyPanel"><p>No hay categorías cargadas.</p></div>}
             </div>
         </div>
     );

@@ -1,0 +1,123 @@
+@use '@/styles/variables' as *;
+
+.productNavigationOverlay {
+    position: fixed;
+    z-index: 2000;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    overflow: hidden;
+    background: #171411;
+}
+
+.productNavigationImage {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 0;
+    background: #211d19;
+
+    img { object-fit: cover; object-position: center; }
+}
+
+.productNavigationScrim {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(180deg, rgba(18, 16, 14, 0.12) 5%, rgba(18, 16, 14, 0.12) 35%, rgba(18, 16, 14, 0.88) 100%),
+        linear-gradient(90deg, rgba(18, 16, 14, 0.28), transparent 75%);
+}
+
+.productNavigationContent {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    width: min(100%, 76rem);
+    height: 100%;
+    margin: 0 auto;
+    padding: clamp(2rem, 6vw, 5rem);
+}
+
+.productNavigationInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    width: min(100%, 44rem);
+    color: $color-text-primary;
+
+    .productNavigationEyebrow {
+        color: $color-text-tertiary;
+        font-family: $font-family-primary;
+        font-size: $font-size-small;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+    }
+
+    h2 {
+        margin: 0;
+        color: $color-text-primary;
+        font-family: $font-family-secondary;
+        font-size: clamp(2.5rem, 8vw, 5.5rem);
+        font-weight: $font-weight-medium;
+        line-height: 0.98;
+        text-wrap: balance;
+    }
+}
+
+.productNavigationLoading {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-top: 0.4rem;
+    color: rgba(255, 255, 255, 0.82);
+    font-family: $font-family-primary;
+    font-size: $font-size-normal;
+}
+
+.productNavigationError {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    margin-top: 0.25rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-family: $font-family-primary;
+    font-size: $font-size-normal;
+
+    p { margin: 0; }
+
+    > div { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+
+    button {
+        min-height: 2.75rem;
+        padding: 0 1rem;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        border-radius: 999px;
+        background: rgba(24, 21, 20, 0.66);
+        color: #fff;
+        font: inherit;
+        cursor: pointer;
+
+        &:hover, &:focus-visible { background: rgba(255, 255, 255, 0.18); outline: none; }
+    }
+}
+
+.productNavigationSpinner {
+    width: 1.1rem;
+    height: 1.1rem;
+    border: 2px solid rgba(255, 255, 255, 0.32);
+    border-top-color: $color-text-tertiary;
+    border-radius: 50%;
+    animation: productNavigationSpin 0.75s linear infinite;
+}
+
+@keyframes productNavigationSpin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .productNavigationSpinner { animation: none; }
+}

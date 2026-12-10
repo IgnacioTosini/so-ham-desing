@@ -41,6 +41,18 @@
             text-align: center;
         }
 
+        .viewPiecesTitleMotion {
+            width: 100%;
+        }
+
+        .viewPiecesControls {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            width: 100%;
+        }
+
         .viewPiecesFilters {
             display: inline-flex;
             align-items: center;
@@ -49,6 +61,33 @@
             border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: 999px;
             background: rgba(24, 21, 20, 0.34);
+        }
+
+        .viewPiecesSearch {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            width: min(100%, 26rem);
+            text-align: left;
+            color: $color-text-secondary;
+            font-family: $font-family-primary;
+            font-size: $font-size-small;
+
+            input {
+                width: 100%;
+                min-height: 3rem;
+                padding: 0 1rem;
+                border: 1px solid rgba(255, 255, 255, 0.16);
+                border-radius: 999px;
+                outline: none;
+                background: rgba(24, 21, 20, 0.48);
+                color: $color-text-primary;
+                font: inherit;
+                transition: border-color 0.2s ease, background-color 0.2s ease;
+
+                &::placeholder { color: rgba(255, 255, 255, 0.48); }
+                &:focus { border-color: rgba(214, 194, 164, 0.7); background: rgba(24, 21, 20, 0.68); }
+            }
         }
 
         .viewPiecesFilter {
@@ -115,6 +154,12 @@
             }
         }
 
+        .viewPiecesCardMotion {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+
         .viewPiecesEmpty {
             display: flex;
             flex-direction: column;
@@ -139,6 +184,7 @@
                 font-size: $font-size-small;
             }
         }
+
     }
 
     @media (max-width: 620px) {

@@ -1,5 +1,4 @@
 export { animateHeroSection } from './heroAnimations';
-export { animateViewPiecesSection } from './viewPiecesAnimations';
 export { animateCreateYourPieceSection } from './createYourPieceAnimations';
 export { animateSimulatorSection } from './simulatorAnimations';
 export { animateAboutBrandSection } from './aboutBrandAnimations';

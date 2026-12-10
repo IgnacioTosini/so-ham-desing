@@ -412,13 +412,16 @@
     text-decoration: none;
     transition: border-color 0.2s ease, transform 0.2s ease;
 
-    img {
+    .relatedPieceCardImage {
+        position: relative;
         width: 100%;
         aspect-ratio: 4 / 3;
-        height: auto;
+        flex-shrink: 0;
         max-height: 11rem;
+        overflow: hidden;
         border-radius: 6px;
-        object-fit: cover;
+
+        img { object-fit: cover; }
     }
 
     span {

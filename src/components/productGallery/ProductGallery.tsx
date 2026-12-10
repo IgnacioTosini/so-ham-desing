@@ -1,12 +1,15 @@
 "use client";
 
 import Image from "next/image";
+import { motion } from 'motion/react';
+import { useProductNavigation } from '@/components/providers/ProductNavigationProvider';
 import ZoomableImage from "./ZoomableImage";
 import { useEffect, useRef, useState } from "react";
 import { IoChevronBack, IoChevronForward, IoExpandOutline, IoClose } from "react-icons/io5";
 import "./_productGallery.scss";
 
-export default function ProductGallery({ images, name }: { images: string[]; name: string }) {
+export default function ProductGallery({ images, name, layoutId, productId }: { images: string[]; name: string; layoutId?: string; productId?: string }) {
+    const { markProductReady } = useProductNavigation();
     const [active, setActive] = useState(0);
     const [open, setOpen] = useState(false);
     const dialog = useRef<HTMLDialogElement>(null);
@@ -35,10 +38,10 @@ export default function ProductGallery({ images, name }: { images: string[]; nam
         touch.current = null;
     }}>
         <div className="productGalleryStage">
-        <button type="button" className="productGalleryMain" ref={trigger} onClick={() => setOpen(true)} aria-label={`Ampliar foto ${active + 1} de ${name}`}>
-            <Image key={images[active]} src={images[active]} alt={`${name}, foto ${active + 1}`} width={800} height={1000} priority sizes="(max-width: 820px) 100vw, 50vw" />
+        <motion.button type="button" layoutId={layoutId} className="productGalleryMain" ref={trigger} onClick={() => setOpen(true)} aria-label={`Ampliar foto ${active + 1} de ${name}`}>
+            <Image key={images[active]} src={images[active]} alt={`${name}, foto ${active + 1}`} width={800} height={1000} priority sizes="(max-width: 820px) 100vw, 50vw" onLoad={() => { if (productId) markProductReady(productId); }} />
             <span><IoExpandOutline /> Ampliar</span>
-        </button>
+        </motion.button>
         {controls}
         </div>
         <div className="productGalleryCaption"><span>La pieza, en detalle</span><span>{images.length > 1 ? "Explorá sus ángulos" : "Hecha a mano"}</span></div>

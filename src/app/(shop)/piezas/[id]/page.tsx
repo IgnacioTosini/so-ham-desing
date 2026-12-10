@@ -1,5 +1,4 @@
 import { cache, Suspense } from "react";
-import Link from "next/link";
 import type { Metadata } from "next";
 import Image from "next/image";
 import ProductGallery from "@/components/productGallery/ProductGallery";
@@ -12,6 +11,7 @@ import { SmoothRouteLink } from "@/components/ui/SmoothRouteLink";
 import { buildWhatsappMessageCompletePiece } from "@/utils";
 import { getSiteUrl } from "@/utils/siteUrl";
 import { SmoothScrollToTop } from "./SmoothScrollToTop";
+import { ProductNavigationImage, ProductNavigationLink } from "@/components/ui/productNavigation/ProductNavigationLink";
 import "./_pieceDetail.scss";
 
 interface PieceDetailPageProps {
@@ -132,7 +132,7 @@ export default async function PieceDetailPage({ params }: PieceDetailPageProps) 
         <main className="pieceDetail">
             <SmoothScrollToTop routeKey={product.id} />
             <section className="pieceDetailHero">
-                <ProductGallery images={gallery} name={product.name} />
+                <ProductGallery images={gallery} name={product.name} productId={product.id} layoutId={`product-image-${product.id}`} />
 
                 <div className="pieceDetailIntro">
                     <SmoothRouteLink href="/#viewPieces" className="pieceDetailBack">
@@ -253,12 +253,12 @@ async function RelatedProducts({ id, type }: { id: string; type: "BRACELET" | "N
                     </div>
                     <div className="relatedPiecesGrid">
                         {relatedProducts.map((relatedProduct) => (
-                            <Link href={`/piezas/${relatedProduct.id}`} key={relatedProduct.id} className="relatedPieceCard">
-                                <Image src={relatedProduct.imageUrl} alt={relatedProduct.name} width={260} height={260} />
+                            <ProductNavigationLink product={relatedProduct} key={relatedProduct.id} className="relatedPieceCard">
+                                <ProductNavigationImage product={relatedProduct} className="relatedPieceCardImage" />
                                 <span>{relatedProduct.name}</span>
                                 <p>{formatPrice(relatedProduct.price)}</p>
                                 <FaArrowRightLong />
-                            </Link>
+                            </ProductNavigationLink>
                         ))}
                     </div>
                 </section>

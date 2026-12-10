@@ -3,8 +3,8 @@
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { MouseEvent, useEffect, useRef, useState } from "react";
-import gsap from 'gsap';
 import { animateNavbarEntrance } from '@/components/animations/gsap';
+import { useGsapContext } from '@/hooks/useGsapContext';
 import { navigationItems, scrollSection } from "@/utils";
 import { SmoothRouteLink } from "@/components/ui/SmoothRouteLink";
 import "./_navbar.scss";
@@ -24,13 +24,7 @@ export default function Navbar() {
         return `/#${sectionId}`
     }
 
-    useEffect(() => {
-        if (!navbarRef.current) return;
-        const ctx = gsap.context(() => {
-            animateNavbarEntrance(navbarRef.current!);
-        }, navbarRef.current);
-        return () => ctx.revert();
-    }, []);
+    useGsapContext(navbarRef, animateNavbarEntrance);
 
     const handleSectionNavigation = (event: MouseEvent<HTMLAnchorElement>, sectionId: string) => {
         setMenuState({ isOpen: false, pathname })

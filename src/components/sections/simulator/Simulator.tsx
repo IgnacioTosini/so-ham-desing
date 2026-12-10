@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
 import { animateSimulatorSection } from '@/components/animations/gsap';
+import { useGsapContext } from '@/hooks/useGsapContext';
 import { Title } from '@/components/ui/Title/Title';
 import { NecklaceCircle } from '@/components/ui/simulator/necklaceCircle/NecklaceCircle';
 import { PieceSelector } from '@/components/ui/createYourPiece/pieceSelector/PieceSelector';
@@ -63,15 +63,7 @@ export const Simulator = ({ categories = [] }: Props) => {
                 ? 'Agregá un nombre'
                 : 'Enviar diseño por WhatsApp';
 
-    useEffect(() => {
-        if (!sectionRef.current) return;
-
-        const ctx = gsap.context(() => {
-            animateSimulatorSection(sectionRef.current!);
-        }, sectionRef);
-
-        return () => ctx.revert();
-    }, []);
+    useGsapContext(sectionRef, animateSimulatorSection);
 
     const saveSnapshot = () => {
         setDesignHistory((history) => [
