@@ -2,7 +2,7 @@
 
 import { unstable_cache, revalidatePath, revalidateTag } from "next/cache";
 import { prisma } from "@/lib/prisma";
-import type { AccessoryType } from "@prisma/client";
+import type { AccessoryType } from "@/generated/prisma/client";
 import { uploadBase64ImageToCloudinary } from "@/lib/services/cloudinary.service";
 import { deleteProjectImagesFromCloudinary, uploadImages } from "@/lib/services";
 import { assertAdminSession } from "@/lib/adminAuth";

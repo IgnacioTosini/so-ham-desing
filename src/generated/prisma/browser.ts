@@ -18,6 +18,26 @@ export { Prisma }
 export * as $Enums from './enums'
 export * from './enums';
 /**
+ * Model Category
+ * 
+ */
+export type Category = Prisma.CategoryModel
+/**
+ * Model CategoryAttribute
+ * 
+ */
+export type CategoryAttribute = Prisma.CategoryAttributeModel
+/**
+ * Model CatalogItem
+ * 
+ */
+export type CatalogItem = Prisma.CatalogItemModel
+/**
+ * Model CatalogItemAttributeValue
+ * 
+ */
+export type CatalogItemAttributeValue = Prisma.CatalogItemAttributeValueModel
+/**
  * Model Stone
  * 
  */
@@ -27,6 +47,11 @@ export type Stone = Prisma.StoneModel
  * 
  */
 export type Product = Prisma.ProductModel
+/**
+ * Model ProductCatalogItem
+ * 
+ */
+export type ProductCatalogItem = Prisma.ProductCatalogItemModel
 /**
  * Model ProductStone
  * 
@@ -47,3 +72,8 @@ export type StoneImage = Prisma.StoneImageModel
  * 
  */
 export type ProductImage = Prisma.ProductImageModel
+/**
+ * Model SharedDesign
+ * 
+ */
+export type SharedDesign = Prisma.SharedDesignModel

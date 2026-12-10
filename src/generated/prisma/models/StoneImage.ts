@@ -8,7 +8,7 @@
  *
  * 🟢 You can import this file directly.
  */
-import type * as runtime from "@prisma/client/runtime/library"
+import type * as runtime from "@prisma/client/runtime/client"
 import type * as $Enums from "../enums"
 import type * as Prisma from "../internal/prismaNamespace"
 
@@ -144,7 +144,7 @@ export type StoneImageGroupByOutputType = {
   _max: StoneImageMaxAggregateOutputType | null
 }
 
-type GetStoneImageGroupByPayload<T extends StoneImageGroupByArgs> = Prisma.PrismaPromise<
+export type GetStoneImageGroupByPayload<T extends StoneImageGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<StoneImageGroupByOutputType, T['by']> &
       {
@@ -1166,6 +1166,11 @@ export type StoneImageFindManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Skip the first `n` StoneImages.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of StoneImages.
+   */
   distinct?: Prisma.StoneImageScalarFieldEnum | Prisma.StoneImageScalarFieldEnum[]
 }
 

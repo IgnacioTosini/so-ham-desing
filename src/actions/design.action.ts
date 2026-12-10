@@ -4,7 +4,7 @@ import { unstable_cache, revalidatePath, updateTag } from "next/cache";
 import { hasAdminSession } from "@/lib/adminAuth";
 import { prisma } from "@/lib/prisma";
 import { PieceType, SharedDesign, SharedDesignConfiguration } from "@/types";
-import type { Prisma } from "@prisma/client";
+import type { Prisma } from "@/generated/prisma/client";
 import { BEAD_COUNT } from "@/utils/bead_count";
 import { randomBytes } from "crypto";
 

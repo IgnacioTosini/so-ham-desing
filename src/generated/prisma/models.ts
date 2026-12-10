@@ -8,10 +8,16 @@
  *
  * 🟢 You can import this file directly.
  */
+export type * from './models/Category'
+export type * from './models/CategoryAttribute'
+export type * from './models/CatalogItem'
+export type * from './models/CatalogItemAttributeValue'
 export type * from './models/Stone'
 export type * from './models/Product'
+export type * from './models/ProductCatalogItem'
 export type * from './models/ProductStone'
 export type * from './models/Image'
 export type * from './models/StoneImage'
 export type * from './models/ProductImage'
+export type * from './models/SharedDesign'
 export type * from './commonInputTypes'

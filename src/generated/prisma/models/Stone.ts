@@ -8,7 +8,7 @@
  *
  * 🟢 You can import this file directly.
  */
-import type * as runtime from "@prisma/client/runtime/library"
+import type * as runtime from "@prisma/client/runtime/client"
 import type * as $Enums from "../enums"
 import type * as Prisma from "../internal/prismaNamespace"
 
@@ -168,7 +168,7 @@ export type StoneGroupByOutputType = {
   _max: StoneMaxAggregateOutputType | null
 }
 
-type GetStoneGroupByPayload<T extends StoneGroupByArgs> = Prisma.PrismaPromise<
+export type GetStoneGroupByPayload<T extends StoneGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<StoneGroupByOutputType, T['by']> &
       {
@@ -329,14 +329,6 @@ export type StoneUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type StringNullableListFilter<$PrismaModel = never> = {
-  equals?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
-  has?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
-  hasEvery?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
-  hasSome?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
-  isEmpty?: boolean
-}
-
 export type StoneCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -374,17 +366,9 @@ export type StoneCreateenergyTagsInput = {
   set: string[]
 }
 
-export type StringFieldUpdateOperationsInput = {
-  set?: string
-}
-
 export type StoneUpdateenergyTagsInput = {
   set?: string[]
   push?: string | string[]
-}
-
-export type DateTimeFieldUpdateOperationsInput = {
-  set?: Date | string
 }
 
 export type StoneCreateNestedOneWithoutProductsInput = {
@@ -1269,6 +1253,11 @@ export type StoneFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    * Skip the first `n` Stones.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Stones.
+   */
   distinct?: Prisma.StoneScalarFieldEnum | Prisma.StoneScalarFieldEnum[]
 }
 

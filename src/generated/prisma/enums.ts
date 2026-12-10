@@ -15,3 +15,23 @@ export const AccessoryType = {
 } as const
 
 export type AccessoryType = (typeof AccessoryType)[keyof typeof AccessoryType]
+
+
+export const CatalogAttributeType = {
+  TEXT: 'TEXT',
+  NUMBER: 'NUMBER',
+  BOOLEAN: 'BOOLEAN',
+  SELECT: 'SELECT'
+} as const
+
+export type CatalogAttributeType = (typeof CatalogAttributeType)[keyof typeof CatalogAttributeType]
+
+
+export const CatalogCategoryRole = {
+  BEAD: 'BEAD',
+  CHARM: 'CHARM',
+  BASE: 'BASE',
+  CLASP: 'CLASP'
+} as const
+
+export type CatalogCategoryRole = (typeof CatalogCategoryRole)[keyof typeof CatalogCategoryRole]
