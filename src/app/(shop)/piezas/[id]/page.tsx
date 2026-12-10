@@ -132,7 +132,7 @@ export default async function PieceDetailPage({ params }: PieceDetailPageProps) 
         <main className="pieceDetail">
             <SmoothScrollToTop routeKey={product.id} />
             <section className="pieceDetailHero">
-                <ProductGallery images={gallery} name={product.name} productId={product.id} layoutId={`product-image-${product.id}`} />
+                <ProductGallery images={gallery} name={product.name} productId={product.id} />
 
                 <div className="pieceDetailIntro">
                     <SmoothRouteLink href="/#viewPieces" className="pieceDetailBack">
