@@ -127,6 +127,8 @@ model Product {
   imageUrl    String
 
   type AccessoryType // BRACELET o NECKLACE
+  accessoryCategoryId String
+  accessoryCategory   AccessoryCategory @relation(fields: [accessoryCategoryId], references: [id], onDelete: Restrict)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -149,6 +151,20 @@ model ProductCatalogItem {
   @@unique([productId, itemId])
   @@index([productId])
   @@index([itemId])
+}
+
+model AccessoryCategory {
+  id        String   @id @default(uuid())
+  name      String   @unique
+  slug      String   @unique
+  isActive  Boolean  @default(true)
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  products Product[]
+
+  @@index([isActive, order])
 }
 
 model ProductStone {

@@ -41,6 +41,7 @@ export type ProductMinAggregateOutputType = {
   price: number | null
   imageUrl: string | null
   type: $Enums.AccessoryType | null
+  accessoryCategoryId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -52,6 +53,7 @@ export type ProductMaxAggregateOutputType = {
   price: number | null
   imageUrl: string | null
   type: $Enums.AccessoryType | null
+  accessoryCategoryId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -63,6 +65,7 @@ export type ProductCountAggregateOutputType = {
   price: number
   imageUrl: number
   type: number
+  accessoryCategoryId: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -84,6 +87,7 @@ export type ProductMinAggregateInputType = {
   price?: true
   imageUrl?: true
   type?: true
+  accessoryCategoryId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -95,6 +99,7 @@ export type ProductMaxAggregateInputType = {
   price?: true
   imageUrl?: true
   type?: true
+  accessoryCategoryId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -106,6 +111,7 @@ export type ProductCountAggregateInputType = {
   price?: true
   imageUrl?: true
   type?: true
+  accessoryCategoryId?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -204,6 +210,7 @@ export type ProductGroupByOutputType = {
   price: number
   imageUrl: string
   type: $Enums.AccessoryType
+  accessoryCategoryId: string
   createdAt: Date
   updatedAt: Date
   _count: ProductCountAggregateOutputType | null
@@ -238,8 +245,10 @@ export type ProductWhereInput = {
   price?: Prisma.IntFilter<"Product"> | number
   imageUrl?: Prisma.StringFilter<"Product"> | string
   type?: Prisma.EnumAccessoryTypeFilter<"Product"> | $Enums.AccessoryType
+  accessoryCategoryId?: Prisma.StringFilter<"Product"> | string
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Product"> | Date | string
+  accessoryCategory?: Prisma.XOR<Prisma.AccessoryCategoryScalarRelationFilter, Prisma.AccessoryCategoryWhereInput>
   stones?: Prisma.ProductStoneListRelationFilter
   catalogItems?: Prisma.ProductCatalogItemListRelationFilter
   images?: Prisma.ProductImageListRelationFilter
@@ -252,8 +261,10 @@ export type ProductOrderByWithRelationInput = {
   price?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
   type?: Prisma.SortOrder
+  accessoryCategoryId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  accessoryCategory?: Prisma.AccessoryCategoryOrderByWithRelationInput
   stones?: Prisma.ProductStoneOrderByRelationAggregateInput
   catalogItems?: Prisma.ProductCatalogItemOrderByRelationAggregateInput
   images?: Prisma.ProductImageOrderByRelationAggregateInput
@@ -269,8 +280,10 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
   price?: Prisma.IntFilter<"Product"> | number
   imageUrl?: Prisma.StringFilter<"Product"> | string
   type?: Prisma.EnumAccessoryTypeFilter<"Product"> | $Enums.AccessoryType
+  accessoryCategoryId?: Prisma.StringFilter<"Product"> | string
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Product"> | Date | string
+  accessoryCategory?: Prisma.XOR<Prisma.AccessoryCategoryScalarRelationFilter, Prisma.AccessoryCategoryWhereInput>
   stones?: Prisma.ProductStoneListRelationFilter
   catalogItems?: Prisma.ProductCatalogItemListRelationFilter
   images?: Prisma.ProductImageListRelationFilter
@@ -283,6 +296,7 @@ export type ProductOrderByWithAggregationInput = {
   price?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
   type?: Prisma.SortOrder
+  accessoryCategoryId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ProductCountOrderByAggregateInput
@@ -302,6 +316,7 @@ export type ProductScalarWhereWithAggregatesInput = {
   price?: Prisma.IntWithAggregatesFilter<"Product"> | number
   imageUrl?: Prisma.StringWithAggregatesFilter<"Product"> | string
   type?: Prisma.EnumAccessoryTypeWithAggregatesFilter<"Product"> | $Enums.AccessoryType
+  accessoryCategoryId?: Prisma.StringWithAggregatesFilter<"Product"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Product"> | Date | string
 }
@@ -315,6 +330,7 @@ export type ProductCreateInput = {
   type: $Enums.AccessoryType
   createdAt?: Date | string
   updatedAt?: Date | string
+  accessoryCategory: Prisma.AccessoryCategoryCreateNestedOneWithoutProductsInput
   stones?: Prisma.ProductStoneCreateNestedManyWithoutProductInput
   catalogItems?: Prisma.ProductCatalogItemCreateNestedManyWithoutProductInput
   images?: Prisma.ProductImageCreateNestedManyWithoutProductInput
@@ -327,6 +343,7 @@ export type ProductUncheckedCreateInput = {
   price: number
   imageUrl: string
   type: $Enums.AccessoryType
+  accessoryCategoryId: string
   createdAt?: Date | string
   updatedAt?: Date | string
   stones?: Prisma.ProductStoneUncheckedCreateNestedManyWithoutProductInput
@@ -343,6 +360,7 @@ export type ProductUpdateInput = {
   type?: Prisma.EnumAccessoryTypeFieldUpdateOperationsInput | $Enums.AccessoryType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accessoryCategory?: Prisma.AccessoryCategoryUpdateOneRequiredWithoutProductsNestedInput
   stones?: Prisma.ProductStoneUpdateManyWithoutProductNestedInput
   catalogItems?: Prisma.ProductCatalogItemUpdateManyWithoutProductNestedInput
   images?: Prisma.ProductImageUpdateManyWithoutProductNestedInput
@@ -355,6 +373,7 @@ export type ProductUncheckedUpdateInput = {
   price?: Prisma.IntFieldUpdateOperationsInput | number
   imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumAccessoryTypeFieldUpdateOperationsInput | $Enums.AccessoryType
+  accessoryCategoryId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stones?: Prisma.ProductStoneUncheckedUpdateManyWithoutProductNestedInput
@@ -369,6 +388,7 @@ export type ProductCreateManyInput = {
   price: number
   imageUrl: string
   type: $Enums.AccessoryType
+  accessoryCategoryId: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -391,6 +411,7 @@ export type ProductUncheckedUpdateManyInput = {
   price?: Prisma.IntFieldUpdateOperationsInput | number
   imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumAccessoryTypeFieldUpdateOperationsInput | $Enums.AccessoryType
+  accessoryCategoryId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -402,6 +423,7 @@ export type ProductCountOrderByAggregateInput = {
   price?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
   type?: Prisma.SortOrder
+  accessoryCategoryId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -417,6 +439,7 @@ export type ProductMaxOrderByAggregateInput = {
   price?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
   type?: Prisma.SortOrder
+  accessoryCategoryId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -428,6 +451,7 @@ export type ProductMinOrderByAggregateInput = {
   price?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
   type?: Prisma.SortOrder
+  accessoryCategoryId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -439,6 +463,16 @@ export type ProductSumOrderByAggregateInput = {
 export type ProductScalarRelationFilter = {
   is?: Prisma.ProductWhereInput
   isNot?: Prisma.ProductWhereInput
+}
+
+export type ProductListRelationFilter = {
+  every?: Prisma.ProductWhereInput
+  some?: Prisma.ProductWhereInput
+  none?: Prisma.ProductWhereInput
+}
+
+export type ProductOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type EnumAccessoryTypeFieldUpdateOperationsInput = {
@@ -457,6 +491,48 @@ export type ProductUpdateOneRequiredWithoutCatalogItemsNestedInput = {
   upsert?: Prisma.ProductUpsertWithoutCatalogItemsInput
   connect?: Prisma.ProductWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutCatalogItemsInput, Prisma.ProductUpdateWithoutCatalogItemsInput>, Prisma.ProductUncheckedUpdateWithoutCatalogItemsInput>
+}
+
+export type ProductCreateNestedManyWithoutAccessoryCategoryInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutAccessoryCategoryInput, Prisma.ProductUncheckedCreateWithoutAccessoryCategoryInput> | Prisma.ProductCreateWithoutAccessoryCategoryInput[] | Prisma.ProductUncheckedCreateWithoutAccessoryCategoryInput[]
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutAccessoryCategoryInput | Prisma.ProductCreateOrConnectWithoutAccessoryCategoryInput[]
+  createMany?: Prisma.ProductCreateManyAccessoryCategoryInputEnvelope
+  connect?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+}
+
+export type ProductUncheckedCreateNestedManyWithoutAccessoryCategoryInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutAccessoryCategoryInput, Prisma.ProductUncheckedCreateWithoutAccessoryCategoryInput> | Prisma.ProductCreateWithoutAccessoryCategoryInput[] | Prisma.ProductUncheckedCreateWithoutAccessoryCategoryInput[]
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutAccessoryCategoryInput | Prisma.ProductCreateOrConnectWithoutAccessoryCategoryInput[]
+  createMany?: Prisma.ProductCreateManyAccessoryCategoryInputEnvelope
+  connect?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+}
+
+export type ProductUpdateManyWithoutAccessoryCategoryNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutAccessoryCategoryInput, Prisma.ProductUncheckedCreateWithoutAccessoryCategoryInput> | Prisma.ProductCreateWithoutAccessoryCategoryInput[] | Prisma.ProductUncheckedCreateWithoutAccessoryCategoryInput[]
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutAccessoryCategoryInput | Prisma.ProductCreateOrConnectWithoutAccessoryCategoryInput[]
+  upsert?: Prisma.ProductUpsertWithWhereUniqueWithoutAccessoryCategoryInput | Prisma.ProductUpsertWithWhereUniqueWithoutAccessoryCategoryInput[]
+  createMany?: Prisma.ProductCreateManyAccessoryCategoryInputEnvelope
+  set?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  disconnect?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  delete?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  connect?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  update?: Prisma.ProductUpdateWithWhereUniqueWithoutAccessoryCategoryInput | Prisma.ProductUpdateWithWhereUniqueWithoutAccessoryCategoryInput[]
+  updateMany?: Prisma.ProductUpdateManyWithWhereWithoutAccessoryCategoryInput | Prisma.ProductUpdateManyWithWhereWithoutAccessoryCategoryInput[]
+  deleteMany?: Prisma.ProductScalarWhereInput | Prisma.ProductScalarWhereInput[]
+}
+
+export type ProductUncheckedUpdateManyWithoutAccessoryCategoryNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutAccessoryCategoryInput, Prisma.ProductUncheckedCreateWithoutAccessoryCategoryInput> | Prisma.ProductCreateWithoutAccessoryCategoryInput[] | Prisma.ProductUncheckedCreateWithoutAccessoryCategoryInput[]
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutAccessoryCategoryInput | Prisma.ProductCreateOrConnectWithoutAccessoryCategoryInput[]
+  upsert?: Prisma.ProductUpsertWithWhereUniqueWithoutAccessoryCategoryInput | Prisma.ProductUpsertWithWhereUniqueWithoutAccessoryCategoryInput[]
+  createMany?: Prisma.ProductCreateManyAccessoryCategoryInputEnvelope
+  set?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  disconnect?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  delete?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  connect?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  update?: Prisma.ProductUpdateWithWhereUniqueWithoutAccessoryCategoryInput | Prisma.ProductUpdateWithWhereUniqueWithoutAccessoryCategoryInput[]
+  updateMany?: Prisma.ProductUpdateManyWithWhereWithoutAccessoryCategoryInput | Prisma.ProductUpdateManyWithWhereWithoutAccessoryCategoryInput[]
+  deleteMany?: Prisma.ProductScalarWhereInput | Prisma.ProductScalarWhereInput[]
 }
 
 export type ProductCreateNestedOneWithoutStonesInput = {
@@ -496,6 +572,7 @@ export type ProductCreateWithoutCatalogItemsInput = {
   type: $Enums.AccessoryType
   createdAt?: Date | string
   updatedAt?: Date | string
+  accessoryCategory: Prisma.AccessoryCategoryCreateNestedOneWithoutProductsInput
   stones?: Prisma.ProductStoneCreateNestedManyWithoutProductInput
   images?: Prisma.ProductImageCreateNestedManyWithoutProductInput
 }
@@ -507,6 +584,7 @@ export type ProductUncheckedCreateWithoutCatalogItemsInput = {
   price: number
   imageUrl: string
   type: $Enums.AccessoryType
+  accessoryCategoryId: string
   createdAt?: Date | string
   updatedAt?: Date | string
   stones?: Prisma.ProductStoneUncheckedCreateNestedManyWithoutProductInput
@@ -538,6 +616,7 @@ export type ProductUpdateWithoutCatalogItemsInput = {
   type?: Prisma.EnumAccessoryTypeFieldUpdateOperationsInput | $Enums.AccessoryType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accessoryCategory?: Prisma.AccessoryCategoryUpdateOneRequiredWithoutProductsNestedInput
   stones?: Prisma.ProductStoneUpdateManyWithoutProductNestedInput
   images?: Prisma.ProductImageUpdateManyWithoutProductNestedInput
 }
@@ -549,10 +628,80 @@ export type ProductUncheckedUpdateWithoutCatalogItemsInput = {
   price?: Prisma.IntFieldUpdateOperationsInput | number
   imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumAccessoryTypeFieldUpdateOperationsInput | $Enums.AccessoryType
+  accessoryCategoryId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stones?: Prisma.ProductStoneUncheckedUpdateManyWithoutProductNestedInput
   images?: Prisma.ProductImageUncheckedUpdateManyWithoutProductNestedInput
+}
+
+export type ProductCreateWithoutAccessoryCategoryInput = {
+  id?: string
+  name: string
+  description?: string | null
+  price: number
+  imageUrl: string
+  type: $Enums.AccessoryType
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stones?: Prisma.ProductStoneCreateNestedManyWithoutProductInput
+  catalogItems?: Prisma.ProductCatalogItemCreateNestedManyWithoutProductInput
+  images?: Prisma.ProductImageCreateNestedManyWithoutProductInput
+}
+
+export type ProductUncheckedCreateWithoutAccessoryCategoryInput = {
+  id?: string
+  name: string
+  description?: string | null
+  price: number
+  imageUrl: string
+  type: $Enums.AccessoryType
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stones?: Prisma.ProductStoneUncheckedCreateNestedManyWithoutProductInput
+  catalogItems?: Prisma.ProductCatalogItemUncheckedCreateNestedManyWithoutProductInput
+  images?: Prisma.ProductImageUncheckedCreateNestedManyWithoutProductInput
+}
+
+export type ProductCreateOrConnectWithoutAccessoryCategoryInput = {
+  where: Prisma.ProductWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductCreateWithoutAccessoryCategoryInput, Prisma.ProductUncheckedCreateWithoutAccessoryCategoryInput>
+}
+
+export type ProductCreateManyAccessoryCategoryInputEnvelope = {
+  data: Prisma.ProductCreateManyAccessoryCategoryInput | Prisma.ProductCreateManyAccessoryCategoryInput[]
+  skipDuplicates?: boolean
+}
+
+export type ProductUpsertWithWhereUniqueWithoutAccessoryCategoryInput = {
+  where: Prisma.ProductWhereUniqueInput
+  update: Prisma.XOR<Prisma.ProductUpdateWithoutAccessoryCategoryInput, Prisma.ProductUncheckedUpdateWithoutAccessoryCategoryInput>
+  create: Prisma.XOR<Prisma.ProductCreateWithoutAccessoryCategoryInput, Prisma.ProductUncheckedCreateWithoutAccessoryCategoryInput>
+}
+
+export type ProductUpdateWithWhereUniqueWithoutAccessoryCategoryInput = {
+  where: Prisma.ProductWhereUniqueInput
+  data: Prisma.XOR<Prisma.ProductUpdateWithoutAccessoryCategoryInput, Prisma.ProductUncheckedUpdateWithoutAccessoryCategoryInput>
+}
+
+export type ProductUpdateManyWithWhereWithoutAccessoryCategoryInput = {
+  where: Prisma.ProductScalarWhereInput
+  data: Prisma.XOR<Prisma.ProductUpdateManyMutationInput, Prisma.ProductUncheckedUpdateManyWithoutAccessoryCategoryInput>
+}
+
+export type ProductScalarWhereInput = {
+  AND?: Prisma.ProductScalarWhereInput | Prisma.ProductScalarWhereInput[]
+  OR?: Prisma.ProductScalarWhereInput[]
+  NOT?: Prisma.ProductScalarWhereInput | Prisma.ProductScalarWhereInput[]
+  id?: Prisma.StringFilter<"Product"> | string
+  name?: Prisma.StringFilter<"Product"> | string
+  description?: Prisma.StringNullableFilter<"Product"> | string | null
+  price?: Prisma.IntFilter<"Product"> | number
+  imageUrl?: Prisma.StringFilter<"Product"> | string
+  type?: Prisma.EnumAccessoryTypeFilter<"Product"> | $Enums.AccessoryType
+  accessoryCategoryId?: Prisma.StringFilter<"Product"> | string
+  createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Product"> | Date | string
 }
 
 export type ProductCreateWithoutStonesInput = {
@@ -564,6 +713,7 @@ export type ProductCreateWithoutStonesInput = {
   type: $Enums.AccessoryType
   createdAt?: Date | string
   updatedAt?: Date | string
+  accessoryCategory: Prisma.AccessoryCategoryCreateNestedOneWithoutProductsInput
   catalogItems?: Prisma.ProductCatalogItemCreateNestedManyWithoutProductInput
   images?: Prisma.ProductImageCreateNestedManyWithoutProductInput
 }
@@ -575,6 +725,7 @@ export type ProductUncheckedCreateWithoutStonesInput = {
   price: number
   imageUrl: string
   type: $Enums.AccessoryType
+  accessoryCategoryId: string
   createdAt?: Date | string
   updatedAt?: Date | string
   catalogItems?: Prisma.ProductCatalogItemUncheckedCreateNestedManyWithoutProductInput
@@ -606,6 +757,7 @@ export type ProductUpdateWithoutStonesInput = {
   type?: Prisma.EnumAccessoryTypeFieldUpdateOperationsInput | $Enums.AccessoryType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accessoryCategory?: Prisma.AccessoryCategoryUpdateOneRequiredWithoutProductsNestedInput
   catalogItems?: Prisma.ProductCatalogItemUpdateManyWithoutProductNestedInput
   images?: Prisma.ProductImageUpdateManyWithoutProductNestedInput
 }
@@ -617,6 +769,7 @@ export type ProductUncheckedUpdateWithoutStonesInput = {
   price?: Prisma.IntFieldUpdateOperationsInput | number
   imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumAccessoryTypeFieldUpdateOperationsInput | $Enums.AccessoryType
+  accessoryCategoryId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   catalogItems?: Prisma.ProductCatalogItemUncheckedUpdateManyWithoutProductNestedInput
@@ -632,6 +785,7 @@ export type ProductCreateWithoutImagesInput = {
   type: $Enums.AccessoryType
   createdAt?: Date | string
   updatedAt?: Date | string
+  accessoryCategory: Prisma.AccessoryCategoryCreateNestedOneWithoutProductsInput
   stones?: Prisma.ProductStoneCreateNestedManyWithoutProductInput
   catalogItems?: Prisma.ProductCatalogItemCreateNestedManyWithoutProductInput
 }
@@ -643,6 +797,7 @@ export type ProductUncheckedCreateWithoutImagesInput = {
   price: number
   imageUrl: string
   type: $Enums.AccessoryType
+  accessoryCategoryId: string
   createdAt?: Date | string
   updatedAt?: Date | string
   stones?: Prisma.ProductStoneUncheckedCreateNestedManyWithoutProductInput
@@ -674,6 +829,7 @@ export type ProductUpdateWithoutImagesInput = {
   type?: Prisma.EnumAccessoryTypeFieldUpdateOperationsInput | $Enums.AccessoryType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accessoryCategory?: Prisma.AccessoryCategoryUpdateOneRequiredWithoutProductsNestedInput
   stones?: Prisma.ProductStoneUpdateManyWithoutProductNestedInput
   catalogItems?: Prisma.ProductCatalogItemUpdateManyWithoutProductNestedInput
 }
@@ -685,10 +841,61 @@ export type ProductUncheckedUpdateWithoutImagesInput = {
   price?: Prisma.IntFieldUpdateOperationsInput | number
   imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumAccessoryTypeFieldUpdateOperationsInput | $Enums.AccessoryType
+  accessoryCategoryId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stones?: Prisma.ProductStoneUncheckedUpdateManyWithoutProductNestedInput
   catalogItems?: Prisma.ProductCatalogItemUncheckedUpdateManyWithoutProductNestedInput
+}
+
+export type ProductCreateManyAccessoryCategoryInput = {
+  id?: string
+  name: string
+  description?: string | null
+  price: number
+  imageUrl: string
+  type: $Enums.AccessoryType
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ProductUpdateWithoutAccessoryCategoryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price?: Prisma.IntFieldUpdateOperationsInput | number
+  imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumAccessoryTypeFieldUpdateOperationsInput | $Enums.AccessoryType
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stones?: Prisma.ProductStoneUpdateManyWithoutProductNestedInput
+  catalogItems?: Prisma.ProductCatalogItemUpdateManyWithoutProductNestedInput
+  images?: Prisma.ProductImageUpdateManyWithoutProductNestedInput
+}
+
+export type ProductUncheckedUpdateWithoutAccessoryCategoryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price?: Prisma.IntFieldUpdateOperationsInput | number
+  imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumAccessoryTypeFieldUpdateOperationsInput | $Enums.AccessoryType
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stones?: Prisma.ProductStoneUncheckedUpdateManyWithoutProductNestedInput
+  catalogItems?: Prisma.ProductCatalogItemUncheckedUpdateManyWithoutProductNestedInput
+  images?: Prisma.ProductImageUncheckedUpdateManyWithoutProductNestedInput
+}
+
+export type ProductUncheckedUpdateManyWithoutAccessoryCategoryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price?: Prisma.IntFieldUpdateOperationsInput | number
+  imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumAccessoryTypeFieldUpdateOperationsInput | $Enums.AccessoryType
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -747,8 +954,10 @@ export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   price?: boolean
   imageUrl?: boolean
   type?: boolean
+  accessoryCategoryId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  accessoryCategory?: boolean | Prisma.AccessoryCategoryDefaultArgs<ExtArgs>
   stones?: boolean | Prisma.Product$stonesArgs<ExtArgs>
   catalogItems?: boolean | Prisma.Product$catalogItemsArgs<ExtArgs>
   images?: boolean | Prisma.Product$imagesArgs<ExtArgs>
@@ -762,8 +971,10 @@ export type ProductSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   price?: boolean
   imageUrl?: boolean
   type?: boolean
+  accessoryCategoryId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  accessoryCategory?: boolean | Prisma.AccessoryCategoryDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["product"]>
 
 export type ProductSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -773,8 +984,10 @@ export type ProductSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   price?: boolean
   imageUrl?: boolean
   type?: boolean
+  accessoryCategoryId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  accessoryCategory?: boolean | Prisma.AccessoryCategoryDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["product"]>
 
 export type ProductSelectScalar = {
@@ -784,23 +997,30 @@ export type ProductSelectScalar = {
   price?: boolean
   imageUrl?: boolean
   type?: boolean
+  accessoryCategoryId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "price" | "imageUrl" | "type" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
+export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "price" | "imageUrl" | "type" | "accessoryCategoryId" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
 export type ProductInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  accessoryCategory?: boolean | Prisma.AccessoryCategoryDefaultArgs<ExtArgs>
   stones?: boolean | Prisma.Product$stonesArgs<ExtArgs>
   catalogItems?: boolean | Prisma.Product$catalogItemsArgs<ExtArgs>
   images?: boolean | Prisma.Product$imagesArgs<ExtArgs>
   _count?: boolean | Prisma.ProductCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type ProductIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type ProductIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type ProductIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  accessoryCategory?: boolean | Prisma.AccessoryCategoryDefaultArgs<ExtArgs>
+}
+export type ProductIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  accessoryCategory?: boolean | Prisma.AccessoryCategoryDefaultArgs<ExtArgs>
+}
 
 export type $ProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Product"
   objects: {
+    accessoryCategory: Prisma.$AccessoryCategoryPayload<ExtArgs>
     stones: Prisma.$ProductStonePayload<ExtArgs>[]
     catalogItems: Prisma.$ProductCatalogItemPayload<ExtArgs>[]
     images: Prisma.$ProductImagePayload<ExtArgs>[]
@@ -812,6 +1032,7 @@ export type $ProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     price: number
     imageUrl: string
     type: $Enums.AccessoryType
+    accessoryCategoryId: string
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["product"]>
@@ -1208,6 +1429,7 @@ readonly fields: ProductFieldRefs;
  */
 export interface Prisma__ProductClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  accessoryCategory<T extends Prisma.AccessoryCategoryDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AccessoryCategoryDefaultArgs<ExtArgs>>): Prisma.Prisma__AccessoryCategoryClient<runtime.Types.Result.GetResult<Prisma.$AccessoryCategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   stones<T extends Prisma.Product$stonesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$stonesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductStonePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   catalogItems<T extends Prisma.Product$catalogItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$catalogItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductCatalogItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   images<T extends Prisma.Product$imagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$imagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductImagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1246,6 +1468,7 @@ export interface ProductFieldRefs {
   readonly price: Prisma.FieldRef<"Product", 'Int'>
   readonly imageUrl: Prisma.FieldRef<"Product", 'String'>
   readonly type: Prisma.FieldRef<"Product", 'AccessoryType'>
+  readonly accessoryCategoryId: Prisma.FieldRef<"Product", 'String'>
   readonly createdAt: Prisma.FieldRef<"Product", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Product", 'DateTime'>
 }
@@ -1502,6 +1725,10 @@ export type ProductCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensi
    */
   data: Prisma.ProductCreateManyInput | Prisma.ProductCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProductIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1572,6 +1799,10 @@ export type ProductUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensi
    * Limit how many Products to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProductIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

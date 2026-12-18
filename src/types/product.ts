@@ -8,6 +8,13 @@ export interface Product {
     price: number;
     imageUrl: string;
     type: PieceType;
+    accessoryCategory?: {
+        id: string;
+        name: string;
+        slug: string;
+        isActive: boolean;
+        order: number;
+    };
     createdAt: Date;
     updatedAt: Date;
 }

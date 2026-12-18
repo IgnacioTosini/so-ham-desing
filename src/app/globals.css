@@ -42,8 +42,291 @@ html {
 }
 
 html, body {
-  background-color: #766C64;
-  color: #ffffff;
+  background-color: #514a42;
+  color: #f4eee5;
+}
+
+:root {
+  --soham-scrollbar-track: #302b25;
+  --soham-scrollbar-thumb: #8d7962;
+  --soham-scrollbar-thumb-hover: #c6b399;
+}
+
+/* Aclara las superficies del sitio sin cambiar su paleta cálida ni el hero. */
+.viewPieces,
+.materialsCatalog,
+.simulator,
+.aboutBrand,
+.sharedDesignsGallery,
+.sharedDesignsPage,
+.pieceDetail {
+  color: #f4eee5 !important;
+}
+
+.viewPieces {
+  background: linear-gradient(
+    180deg,
+    #342e25 0%,
+    #484139 13rem,
+    #524a41 30rem,
+    #484139 100%
+  ) !important;
+}
+
+.viewPieces::before {
+  background-image:
+    linear-gradient(rgba(244, 238, 229, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244, 238, 229, 0.035) 1px, transparent 1px) !important;
+}
+
+.materialsCatalog {
+  background: #484139 !important;
+}
+
+.materialsCatalog::before {
+  background-image: radial-gradient(rgba(214, 194, 164, 0.15) 1.25px, transparent 1.7px) !important;
+}
+
+.simulator {
+  background: linear-gradient(180deg, #595045 0%, #50483e 100%) !important;
+}
+
+.simulator::before {
+  background-image: radial-gradient(rgba(214, 194, 164, 0.15) 1.25px, transparent 1.7px) !important;
+}
+
+.aboutBrand {
+  background: #534a3f !important;
+}
+
+.sharedDesignsPage {
+  background: #51483e !important;
+}
+
+.sharedDesignsGallery {
+  background: linear-gradient(180deg, #51483e 0%, #484137 100%) !important;
+}
+
+.pieceDetail {
+  background: linear-gradient(180deg, #524a41 0%, #484139 100%) !important;
+}
+
+.viewPieces .titleContainer :is(.title, .subTitle),
+.materialsCatalog .titleContainer :is(.title, .subTitle),
+.simulator .titleContainer :is(.title, .subTitle),
+.aboutBrand .titleContainer :is(.title, .subTitle),
+.sharedDesignsGallery :is(h2, h3),
+.pieceDetail :is(h1, h2, h3) {
+  color: #f4eee5 !important;
+}
+
+.viewPieces .titleContainer .title,
+.materialsCatalog .titleContainer .title,
+.simulator .titleContainer .title,
+.viewPieces :is(.viewPiecesSearch, .viewPiecesEmpty),
+.materialsCatalog :is(.materialsCatalogHeader > p, .materialsCategoryIntro p, .materialCardContent > p, .materialsEmpty),
+.aboutBrand .aboutBrandText,
+.sharedDesignsGallery :is(p, time),
+.pieceDetail :is(p, .pieceDetailType) {
+  color: #c5b9a9 !important;
+}
+
+.viewPieces .viewPiecesFilters {
+  border-color: rgba(214, 194, 164, 0.24) !important;
+  background: rgba(24, 21, 20, 0.36) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.viewPieces .viewPiecesSearch input {
+  border-color: rgba(214, 194, 164, 0.3) !important;
+  background: rgba(24, 21, 20, 0.5) !important;
+  color: #f4eee5 !important;
+}
+
+.viewPieces .viewPiecesSearch input::placeholder {
+  color: rgba(244, 238, 229, 0.55) !important;
+}
+
+.viewPieces .viewPiecesFilter {
+  color: #c5b9a9 !important;
+}
+
+.viewPieces .viewPiecesFilter strong {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #f4eee5 !important;
+}
+
+.viewPieces .viewPiecesFilter.isActive {
+  border-color: #e9dfd1 !important;
+  background: #e9dfd1 !important;
+  color: #352f28 !important;
+}
+
+.viewPieces .viewPiecesFilter.isActive strong {
+  background: rgba(255, 255, 255, 0.2) !important;
+  color: #352f28 !important;
+}
+
+.viewPieces .viewPiecesEmpty {
+  border-color: rgba(214, 194, 164, 0.2) !important;
+  background: rgba(24, 21, 20, 0.3) !important;
+}
+
+.productCard,
+.materialCard,
+.sharedDesignCard {
+  border-color: rgba(214, 194, 164, 0.2) !important;
+  background: #433c34 !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16) !important;
+}
+
+.productCard .productCardMedia {
+  background: #363029 !important;
+}
+
+.productCard .productName,
+.materialCardContent h4,
+.materialCardContent dl dd,
+.sharedDesignContent h2 {
+  color: #f4eee5 !important;
+}
+
+.productCard .productDescription,
+.productCard .productMeta span,
+.materialCardContent > p,
+.materialCardContent dl dt,
+.sharedDesignMeta time,
+.sharedDesignCardFooter {
+  color: #c5b9a9 !important;
+}
+
+.productCard .productActions {
+  border-color: rgba(214, 194, 164, 0.16) !important;
+}
+
+.productCard .productMeta {
+  color: #d6bd99 !important;
+}
+
+.productCard :is(.productEditIcon, .productViewIcon) {
+  border-color: rgba(214, 194, 164, 0.24) !important;
+  background: #484037 !important;
+  color: #eee5d8 !important;
+}
+
+.productCard :is(.productEditIcon, .productViewIcon):hover {
+  background: #5a4d3d !important;
+}
+
+.materialCardCategory,
+.materialsCategoryIntro > div > span,
+.aboutBrand .aboutBrandText.accent,
+.sharedDesignType,
+.sharedDesignView {
+  color: #d6bd99 !important;
+}
+
+.materialsCategoryTabs button {
+  border-color: rgba(214, 194, 164, 0.22) !important;
+  background: rgba(255, 255, 255, 0.045) !important;
+  color: #d4c8b8 !important;
+}
+
+.materialsCategoryTabs button small {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #f4eee5 !important;
+}
+
+.materialsCategoryTabs button.isActive,
+.materialsCategoryTabs button:hover {
+  border-color: rgba(214, 194, 164, 0.55) !important;
+  background: rgba(198, 179, 153, 0.16) !important;
+  color: #f4eee5 !important;
+}
+
+.materialsCategoryIntro {
+  border-color: rgba(214, 194, 164, 0.18) !important;
+}
+
+.materialCardImage {
+  background: #302b25 !important;
+}
+
+.simulator :is(.simulatorLayout, .simulatorProgress, .simulatorPreview, .catalogPanel, .stonePanel, .yourOrder, .pieceSelector) {
+  border-color: rgba(214, 194, 164, 0.22) !important;
+  background: #403931 !important;
+  color: #f4eee5 !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14) !important;
+}
+
+.simulator :is(h2, h3, h4, p, label, .catalogPanelName, .yourOrderTitle, .yourOrderEyebrow) {
+  color: #eee5d8 !important;
+}
+
+.simulator :is(span, small, dt, dd, strong, .stonePanelTitle, .stonePanelName, .catalogPanelTip, .catalogPanelState) {
+  color: #c5b9a9 !important;
+}
+
+.simulator :is(.catalogPanelItem, .stoneItem, .selectedPiece, .stone) {
+  border-color: rgba(214, 194, 164, 0.16) !important;
+  background: #51483e !important;
+  color: #e9dfd1 !important;
+}
+
+.simulator .simulatorPaintStatus {
+  border-color: rgba(214, 194, 164, 0.2) !important;
+  background: #494137 !important;
+}
+
+.pieceDetail :is(.pieceDetailIntro, .pieceCompositionGroup, .pieceMaterialCard) {
+  border-color: rgba(214, 194, 164, 0.2) !important;
+  background: #433c34 !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16) !important;
+}
+
+.pieceDetail .pieceDetailIntro :is(h1, .pieceDetailBack, .pieceDetailDescription, .pieceDetailIntent p),
+.pieceDetail .pieceCompositionGroupHeader h3,
+.pieceDetail .pieceMaterialCard h4 {
+  color: #f4eee5 !important;
+}
+
+.pieceDetail :is(.pieceDetailIntent, .pieceDetailIntent span, .pieceDetailSectionHeader p, .pieceCompositionGroupHeader p, .pieceCompositionGroupHeader > span, .pieceMaterialCard p) {
+  color: #c5b9a9 !important;
+}
+
+.pieceDetail .pieceDetailIntent {
+  border-color: rgba(214, 194, 164, 0.18) !important;
+  background: #494137 !important;
+}
+
+.footer {
+  border-color: rgba(214, 194, 164, 0.18) !important;
+  background: linear-gradient(135deg, #413a32 0%, #494137 55%, #433c34 100%) !important;
+  color: #c5b9a9 !important;
+}
+
+.footer :is(.footerTitle, .footerContentInfo p, .footerNav a, .footerContentInfoLinks a, .city, .copyright, .creator) {
+  color: #e7ddcf !important;
+}
+
+.footer .footerBrandText {
+  color: rgba(244, 238, 229, 0.78) !important;
+}
+
+.footer :is(.footerNav a, .footerContentInfoLinks a) {
+  border-color: rgba(214, 194, 164, 0.18) !important;
+  background: rgba(255, 255, 255, 0.055) !important;
+}
+
+.sharedDesignsGallery .sharedDesignsHeader,
+.sharedDesignsGallery .sharedDesignsEmpty,
+.pieceDetail .pieceDetailSection {
+  border-color: rgba(214, 194, 164, 0.18) !important;
+}
+
+.sharedDesignsGallery .sharedDesignVisual {
+  border-color: rgba(214, 194, 164, 0.16) !important;
+  background: radial-gradient(circle at center, rgba(198, 179, 153, 0.16), transparent 62%), #363029 !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

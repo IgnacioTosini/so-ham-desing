@@ -15,8 +15,14 @@ const globalForPrisma = globalThis as unknown as {
     prisma: PrismaClient | undefined;
 };
 
+const cachedPrisma = globalForPrisma.prisma;
+const hasAccessoryCategoryDelegate = cachedPrisma
+    && typeof (cachedPrisma as unknown as {
+        accessoryCategory?: { findMany?: unknown };
+    }).accessoryCategory?.findMany === 'function';
+
 export const prisma =
-    globalForPrisma.prisma ??
+    (hasAccessoryCategoryDelegate ? cachedPrisma : undefined) ??
     new PrismaClient({
         adapter,
         log: ['error', 'warn'],

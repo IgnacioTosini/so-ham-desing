@@ -12,13 +12,19 @@ interface ViewPiecesProps {
   products: Products;
 }
 
-const filterOptions: Array<{ id: ProductFilter; label: string }> = [
-  { id: 'ALL', label: 'Todas' },
-  { id: 'BRACELET', label: 'Pulseras' },
-  { id: 'NECKLACE', label: 'Collares' },
-];
+const pluralize = (name: string) => /[aeiouáéíóú]$/i.test(name)
+  ? `${name}s`
+  : `${name}es`;
 
 export const ViewPieces = ({ products }: ViewPiecesProps) => {
+  const filterOptions: Array<{ id: ProductFilter; label: string }> = [
+    { id: 'ALL', label: 'Todas' },
+    ...Array.from(new Map(products.flatMap((product) => product.accessoryCategory
+      ? [[product.accessoryCategory.id, product.accessoryCategory] as const]
+      : [])).values())
+      .sort((a, b) => a.order - b.order)
+      .map((type) => ({ id: type.id, label: pluralize(type.name) })),
+  ];
   const {
     activeFilter,
     setActiveFilter,

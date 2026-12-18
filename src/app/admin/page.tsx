@@ -42,6 +42,7 @@ export default async function AdminStonesPage() {
                         <p>Aquí puedes agregar, editar o eliminar productos (pulseras, collares).</p>
                     </div>
                     <div className="adminButtonsContainer">
+                        <SmoothRouteLink href="/admin/accessory-types" className="adminButton">Administrar tipos de accesorios</SmoothRouteLink>
                         <SmoothRouteLink href="/admin/products" className="adminButton">Ver productos</SmoothRouteLink>
                         <SmoothRouteLink href="/admin/products/new" className="adminButton">Agregar nuevo producto</SmoothRouteLink>
                     </div>

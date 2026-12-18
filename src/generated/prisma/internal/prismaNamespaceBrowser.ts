@@ -58,6 +58,7 @@ export const ModelName = {
   Stone: 'Stone',
   Product: 'Product',
   ProductCatalogItem: 'ProductCatalogItem',
+  AccessoryCategory: 'AccessoryCategory',
   ProductStone: 'ProductStone',
   Image: 'Image',
   StoneImage: 'StoneImage',
@@ -157,6 +158,7 @@ export const ProductScalarFieldEnum = {
   price: 'price',
   imageUrl: 'imageUrl',
   type: 'type',
+  accessoryCategoryId: 'accessoryCategoryId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -171,6 +173,19 @@ export const ProductCatalogItemScalarFieldEnum = {
 } as const
 
 export type ProductCatalogItemScalarFieldEnum = (typeof ProductCatalogItemScalarFieldEnum)[keyof typeof ProductCatalogItemScalarFieldEnum]
+
+
+export const AccessoryCategoryScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  slug: 'slug',
+  isActive: 'isActive',
+  order: 'order',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AccessoryCategoryScalarFieldEnum = (typeof AccessoryCategoryScalarFieldEnum)[keyof typeof AccessoryCategoryScalarFieldEnum]
 
 
 export const ProductStoneScalarFieldEnum = {

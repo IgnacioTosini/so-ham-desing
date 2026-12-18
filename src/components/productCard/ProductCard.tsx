@@ -19,6 +19,7 @@ interface ProductCardProps {
         price: number;
         imageUrl: string;
         type: string;
+        accessoryCategory?: { name: string };
         images?: Array<{ image: { url: string } }>;
     };
 }
@@ -44,7 +45,7 @@ export default function ProductCard({ product }: ProductCardProps) {
         }
     };
 
-    const typeLabel = product.type === "BRACELET" ? "Pulsera" : "Collar";
+    const typeLabel = product.accessoryCategory?.name ?? (product.type === "BRACELET" ? "Pulsera" : "Collar");
     const photoCount = new Set([product.imageUrl, ...(product.images ?? []).map(({ image }) => image.url)]).size;
 
     return (

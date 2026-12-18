@@ -24,12 +24,12 @@ const PIECE_RADIUS: Record<PieceType, { rx: number; ry: number }> = {
 
 const PIECE_VIEWBOX: Record<PieceType, string> = {
     BRACELET: "120 105 560 590",
-    NECKLACE: "90 25 620 750",
+    NECKLACE: "90 25 620 830",
 };
 
 const COUNTER_Y: Record<PieceType, number> = {
     BRACELET: 675,
-    NECKLACE: 755,
+    NECKLACE: 800,
 };
 
 export const NecklaceCircle = ({ selectedPiece, selectedBeadIndex, onBeadClick = () => {}, beadStones, items }: Props) => {

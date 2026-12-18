@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { usePagination } from '@/hooks/usePagination';
-import type { PieceType, Products } from '@/types';
+import type { Products } from '@/types';
 
 const PAGE_SIZE = 12;
-export type ProductFilter = 'ALL' | PieceType;
+export type ProductFilter = 'ALL' | string;
 
 export function useViewPieces(products: Products) {
   const [activeFilter, setActiveFilter] = useState<ProductFilter>('ALL');
@@ -12,7 +12,9 @@ export function useViewPieces(products: Products) {
   const filteredProducts = useMemo(() => {
     const normalizedSearch = searchTerm.trim().toLocaleLowerCase('es');
     return products.filter((product) => {
-      const matchesType = activeFilter === 'ALL' || product.type === activeFilter;
+      const matchesType = activeFilter === 'ALL'
+        || product.accessoryCategory?.id === activeFilter
+        || (!product.accessoryCategory && product.type === activeFilter);
       const matchesName = !normalizedSearch || product.name.toLocaleLowerCase('es').includes(normalizedSearch);
       return matchesType && matchesName;
     });
@@ -22,7 +24,8 @@ export function useViewPieces(products: Products) {
 
   const getFilterCount = (filter: ProductFilter) => {
     if (filter === 'ALL') return products.length;
-    return products.filter((product) => product.type === filter).length;
+    return products.filter((product) => product.accessoryCategory?.id === filter
+      || (!product.accessoryCategory && product.type === filter)).length;
   };
 
   return {

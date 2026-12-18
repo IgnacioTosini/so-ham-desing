@@ -20,9 +20,9 @@ export const Hero = () => {
         <span className='heroSpan'>Hecho a mano · Con intención</span>
         <h1 className='heroTitle'>So Ham by Pato</h1>
         <h2 className='heroSubtitle'>Lo que llega a vos no es casualidad.</h2>
-        <p className='heroDescription'>Pulseras y collares creados uno a uno con piedras y cristales naturales.</p>
+        <p className='heroDescription'>Productos creados uno a uno con piedras y cristales naturales.</p>
         <div className='buttonsContainer'>
-          <button className='primaryButton' onClick={() => scrollSection('viewPieces')}>Ver piezas</button>
+          <button className='primaryButton' onClick={() => scrollSection('viewPieces')}>Ver Productos</button>
           <button className='secondaryButton' onClick={() => scrollSection('simulator')}>Crear tu pieza</button>
           <SmoothRouteLink href="/disenos" className="sharedDesignsButton">
             <IoPeopleOutline aria-hidden="true" />

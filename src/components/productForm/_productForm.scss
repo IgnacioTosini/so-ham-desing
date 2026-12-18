@@ -251,3 +251,11 @@
         }
     }
 }
+
+.productForm .productTypeFields {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 900px) {
+    .productForm .productTypeFields { grid-template-columns: 1fr; }
+}

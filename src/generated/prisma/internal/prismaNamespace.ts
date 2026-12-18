@@ -404,6 +404,7 @@ export const ModelName = {
   Stone: 'Stone',
   Product: 'Product',
   ProductCatalogItem: 'ProductCatalogItem',
+  AccessoryCategory: 'AccessoryCategory',
   ProductStone: 'ProductStone',
   Image: 'Image',
   StoneImage: 'StoneImage',
@@ -424,7 +425,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "category" | "categoryAttribute" | "catalogItem" | "catalogItemAttributeValue" | "stone" | "product" | "productCatalogItem" | "productStone" | "image" | "stoneImage" | "productImage" | "sharedDesign"
+    modelProps: "category" | "categoryAttribute" | "catalogItem" | "catalogItemAttributeValue" | "stone" | "product" | "productCatalogItem" | "accessoryCategory" | "productStone" | "image" | "stoneImage" | "productImage" | "sharedDesign"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -946,6 +947,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    AccessoryCategory: {
+      payload: Prisma.$AccessoryCategoryPayload<ExtArgs>
+      fields: Prisma.AccessoryCategoryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AccessoryCategoryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccessoryCategoryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AccessoryCategoryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccessoryCategoryPayload>
+        }
+        findFirst: {
+          args: Prisma.AccessoryCategoryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccessoryCategoryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AccessoryCategoryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccessoryCategoryPayload>
+        }
+        findMany: {
+          args: Prisma.AccessoryCategoryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccessoryCategoryPayload>[]
+        }
+        create: {
+          args: Prisma.AccessoryCategoryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccessoryCategoryPayload>
+        }
+        createMany: {
+          args: Prisma.AccessoryCategoryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AccessoryCategoryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccessoryCategoryPayload>[]
+        }
+        delete: {
+          args: Prisma.AccessoryCategoryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccessoryCategoryPayload>
+        }
+        update: {
+          args: Prisma.AccessoryCategoryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccessoryCategoryPayload>
+        }
+        deleteMany: {
+          args: Prisma.AccessoryCategoryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AccessoryCategoryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AccessoryCategoryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccessoryCategoryPayload>[]
+        }
+        upsert: {
+          args: Prisma.AccessoryCategoryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccessoryCategoryPayload>
+        }
+        aggregate: {
+          args: Prisma.AccessoryCategoryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAccessoryCategory>
+        }
+        groupBy: {
+          args: Prisma.AccessoryCategoryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AccessoryCategoryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AccessoryCategoryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AccessoryCategoryCountAggregateOutputType> | number
+        }
+      }
+    }
     ProductStone: {
       payload: Prisma.$ProductStonePayload<ExtArgs>
       fields: Prisma.ProductStoneFieldRefs
@@ -1431,6 +1506,7 @@ export const ProductScalarFieldEnum = {
   price: 'price',
   imageUrl: 'imageUrl',
   type: 'type',
+  accessoryCategoryId: 'accessoryCategoryId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1445,6 +1521,19 @@ export const ProductCatalogItemScalarFieldEnum = {
 } as const
 
 export type ProductCatalogItemScalarFieldEnum = (typeof ProductCatalogItemScalarFieldEnum)[keyof typeof ProductCatalogItemScalarFieldEnum]
+
+
+export const AccessoryCategoryScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  slug: 'slug',
+  isActive: 'isActive',
+  order: 'order',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AccessoryCategoryScalarFieldEnum = (typeof AccessoryCategoryScalarFieldEnum)[keyof typeof AccessoryCategoryScalarFieldEnum]
 
 
 export const ProductStoneScalarFieldEnum = {
@@ -1827,6 +1916,7 @@ export type GlobalOmitConfig = {
   stone?: Prisma.StoneOmit
   product?: Prisma.ProductOmit
   productCatalogItem?: Prisma.ProductCatalogItemOmit
+  accessoryCategory?: Prisma.AccessoryCategoryOmit
   productStone?: Prisma.ProductStoneOmit
   image?: Prisma.ImageOmit
   stoneImage?: Prisma.StoneImageOmit

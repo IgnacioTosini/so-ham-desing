@@ -1,0 +1,123 @@
+@use '@/styles/variables' as *;
+
+.accessoryTypesManager {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.accessoryTypeCreate,
+.accessoryTypeRow {
+    border: 1px solid rgba(198, 179, 153, 0.18);
+    border-radius: 12px;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.035);
+}
+
+.accessoryTypeCreate {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+
+    > label,
+    .accessoryTypeFields > label > span {
+        color: $color-text-primary;
+        font-family: $font-family-primary;
+        font-size: $font-size-small;
+    }
+
+    > div {
+        display: flex;
+        gap: 0.65rem;
+    }
+}
+
+.accessoryTypeCreate input,
+.accessoryTypeFields input:not([type="checkbox"]) {
+    width: 100%;
+    min-height: 2.75rem;
+    border: 1px solid rgba(198, 179, 153, 0.22);
+    border-radius: 8px;
+    padding: 0.65rem 0.8rem;
+    outline: none;
+    background: rgba(24, 21, 20, 0.4);
+    color: $color-text-primary;
+    font-family: $font-family-primary;
+
+    &:focus { border-color: $color-text-tertiary; }
+}
+
+.accessoryTypeActions,
+.accessoryTypeCreate > div {
+    button {
+        min-height: 2.75rem;
+        border: 1px solid rgba(198, 179, 153, 0.3);
+        border-radius: 999px;
+        padding: 0 1rem;
+        background: rgba(198, 179, 153, 0.13);
+        color: $color-text-primary;
+        font-family: $font-family-primary;
+        font-size: $font-size-small;
+        cursor: pointer;
+
+        &:hover:not(:disabled) { background: rgba(198, 179, 153, 0.22); }
+        &:disabled { opacity: 0.55; cursor: wait; }
+        &.danger { color: #e6a198; background: rgba(206, 101, 84, 0.08); }
+    }
+}
+
+.accessoryTypeRow {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.accessoryTypeFields {
+    display: grid;
+    grid-template-columns: minmax(12rem, 1fr) auto auto;
+    align-items: end;
+    gap: 1rem;
+    width: 100%;
+
+    > label:first-child {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+    }
+}
+
+.accessoryTypeActive {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.75rem;
+    color: $color-text-secondary;
+    font-family: $font-family-primary;
+    font-size: $font-size-small;
+    white-space: nowrap;
+
+    input { accent-color: $color-text-tertiary; }
+}
+
+.accessoryTypeCount,
+.accessoryTypesEmpty {
+    color: $color-text-secondary;
+    font-family: $font-family-primary;
+    font-size: $font-size-small;
+    white-space: nowrap;
+}
+
+.accessoryTypeActions { display: flex; gap: 0.5rem; }
+
+@media (max-width: 820px) {
+    .accessoryTypeRow { align-items: stretch; flex-direction: column; }
+    .accessoryTypeFields { grid-template-columns: 1fr 1fr; }
+    .accessoryTypeActions button { flex: 1; }
+}
+
+@media (max-width: 520px) {
+    .accessoryTypeCreate > div { flex-direction: column; }
+    .accessoryTypeFields { grid-template-columns: 1fr; }
+    .accessoryTypeActive { min-height: auto; }
+}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SmoothRouteLink } from "@/components/ui/SmoothRouteLink";
 import { getCatalogItems } from "@/actions/catalog.action";
+import { getAccessoryCategories } from "@/actions/accessoryCategory.action";
 import { requireAdminSession } from "@/lib/adminAuth";
 import ProductForm from "@/components/productForm/ProductForm";
 import "../_adminProductPage.scss";
@@ -16,7 +17,10 @@ export const metadata: Metadata = {
 
 export default async function NewProductPage() {
     await requireAdminSession();
-    const catalogItems = await getCatalogItems();
+    const [catalogItems, accessoryTypes] = await Promise.all([
+        getCatalogItems(),
+        getAccessoryCategories(false),
+    ]);
 
     return (
         <div className="adminProductsPage">
@@ -31,6 +35,7 @@ export default async function NewProductPage() {
                 </div>
                 <ProductForm
                     mode="create"
+                    accessoryTypes={accessoryTypes}
                     availableCatalogItems={catalogItems.map((item) => ({
                         id: item.id,
                         name: item.name,

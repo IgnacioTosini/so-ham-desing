@@ -77,6 +77,11 @@ export type Product = Prisma.ProductModel
  */
 export type ProductCatalogItem = Prisma.ProductCatalogItemModel
 /**
+ * Model AccessoryCategory
+ * 
+ */
+export type AccessoryCategory = Prisma.AccessoryCategoryModel
+/**
  * Model ProductStone
  * 
  */

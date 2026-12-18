@@ -3,6 +3,7 @@ import { SmoothRouteLink } from "@/components/ui/SmoothRouteLink";
 import { notFound } from "next/navigation";
 import { getProductById } from "@/actions/product.action";
 import { getCatalogItems } from "@/actions/catalog.action";
+import { getAccessoryCategories } from "@/actions/accessoryCategory.action";
 import { requireAdminSession } from "@/lib/adminAuth";
 import ProductForm from "@/components/productForm/ProductForm";
 import "../../_adminProductPage.scss";
@@ -31,9 +32,10 @@ export async function generateMetadata({ params }: EditProductPageProps): Promis
 export default async function EditProductPage({ params }: EditProductPageProps) {
     await requireAdminSession();
     const { id } = await params;
-    const [product, catalogItems] = await Promise.all([
+    const [product, catalogItems, accessoryTypes] = await Promise.all([
         getProductById(id),
         getCatalogItems(),
+        getAccessoryCategories(),
     ]);
 
     if (!product) {
@@ -61,6 +63,7 @@ export default async function EditProductPage({ params }: EditProductPageProps) 
                         images: product.images,
                         price: product.price,
                         type: product.type,
+                        accessoryCategoryId: product.accessoryCategoryId,
                         catalogItems: product.catalogItems.map(({ item }) => ({
                             id: item.id,
                             name: item.name,
@@ -73,6 +76,7 @@ export default async function EditProductPage({ params }: EditProductPageProps) 
                         categoryName: item.category.name,
                         isActive: item.isActive,
                     }))}
+                    accessoryTypes={accessoryTypes}
                 />
             </div>
         </div>

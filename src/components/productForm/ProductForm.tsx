@@ -20,6 +20,7 @@ interface ProductFormInitialData {
     images?: Array<{ image: { url: string; order: number } }>;
     price: number;
     type: string;
+    accessoryCategoryId?: string;
     catalogItems?: Array<{ id: string; name: string }>;
 }
 
@@ -35,14 +36,18 @@ interface ProductFormProps {
     mode: ProductFormMode;
     initialData?: ProductFormInitialData;
     availableCatalogItems?: ProductFormCatalogItem[];
+    accessoryTypes?: Array<{ id: string; name: string; isActive: boolean }>;
 }
 
-export default function ProductForm({ mode, initialData, availableCatalogItems = [] }: ProductFormProps) {
+export default function ProductForm({ mode, initialData, availableCatalogItems = [], accessoryTypes = [] }: ProductFormProps) {
     const router = useRouter();
     const [name, setName] = useState(initialData?.name ?? "");
     const [description, setDescription] = useState(initialData?.description ?? "");
     const [price, setPrice] = useState(initialData?.price ?? 0);
     const [type, setType] = useState(initialData?.type ?? "BRACELET");
+    const [accessoryCategoryId, setAccessoryCategoryId] = useState(
+        initialData?.accessoryCategoryId ?? accessoryTypes.find((item) => item.isActive)?.id ?? ""
+    );
     const [selectedCatalogItemIds, setSelectedCatalogItemIds] = useState<Set<string>>(
         new Set(initialData?.catalogItems?.map((item) => item.id) ?? [])
     );
@@ -101,6 +106,8 @@ export default function ProductForm({ mode, initialData, availableCatalogItems =
                 throw new Error("El precio debe ser mayor a cero");
             }
 
+            if (!accessoryCategoryId) throw new Error("Seleccioná un tipo de accesorio.");
+
             if (!photos.length) throw new Error("Agregá al menos una foto del producto.");
             setIsUploading(true);
             const uploadedPhotos: ProductPhoto[] = [];
@@ -118,6 +125,7 @@ export default function ProductForm({ mode, initialData, availableCatalogItems =
                 imageUrl: uploadedPhotos[0].url,
                 images: uploadedPhotos.map((photo, order) => ({ url: photo.url, alt: `${name.trim()} - foto ${order + 1}`, order })),
                 type: type as "BRACELET" | "NECKLACE",
+                accessoryCategoryId,
                 catalogItemIds: Array.from(selectedCatalogItemIds),
             };
 
@@ -177,7 +185,7 @@ export default function ProductForm({ mode, initialData, availableCatalogItems =
                 <small id="product-description-count" className="adminFormCounter">{description.length} / 500 caracteres</small>
             </div>
 
-            <div className="adminFormFieldPair">
+            <div className="adminFormFieldPair productTypeFields">
             <div className="productFormField">
                 <label htmlFor="product-price">Precio (ARS)</label>
                 <input
@@ -192,7 +200,26 @@ export default function ProductForm({ mode, initialData, availableCatalogItems =
             </div>
 
             <div className="productFormField">
-                <label htmlFor="product-type">Tipo de accesorio</label>
+                <label htmlFor="product-accessory-category">Tipo de accesorio</label>
+                <select
+                    id="product-accessory-category"
+                    value={accessoryCategoryId}
+                    onChange={(event) => setAccessoryCategoryId(event.target.value)}
+                    required
+                    disabled={!accessoryTypes.length}
+                >
+                    <option value="" disabled>Elegí un tipo</option>
+                    {accessoryTypes.map((item) => (
+                        <option value={item.id} key={item.id} disabled={!item.isActive && item.id !== initialData?.accessoryCategoryId}>
+                            {item.name}{!item.isActive ? " (inactivo)" : ""}
+                        </option>
+                    ))}
+                </select>
+                {!accessoryTypes.length && <small><SmoothRouteLink href="/admin/accessory-types">Creá un tipo de accesorio</SmoothRouteLink> para poder guardar el producto.</small>}
+            </div>
+
+            <div className="productFormField">
+                <label htmlFor="product-type">Forma para el simulador</label>
                 <select
                     id="product-type"
                     value={type}

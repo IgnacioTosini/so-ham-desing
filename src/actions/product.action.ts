@@ -19,6 +19,7 @@ interface CreateProductInput {
     price: number;
     imageUrl?: string;
     type: AccessoryType | "pulsera" | "collar" | "bracelet" | "necklace";
+    accessoryCategoryId?: string;
     catalogItemIds?: string[];
     images?: CreateProductImageInput[];
 }
@@ -34,6 +35,7 @@ const PRODUCT_TRANSACTION_OPTIONS = {
 } as const;
 
 const productInclude = {
+    accessoryCategory: true,
     images: {
         include: {
             image: true,
@@ -197,9 +199,9 @@ export async function getProducts() {
     }
 }
 
-export async function getRelatedProducts(id: string, type: AccessoryType) {
+export async function getRelatedProducts(id: string, accessoryCategoryId: string) {
     return prisma.product.findMany({
-        where: { id: { not: id }, type },
+        where: { id: { not: id }, accessoryCategoryId },
         orderBy: { createdAt: "desc" },
         take: 3,
         select: { id: true, name: true, imageUrl: true, price: true },
@@ -227,10 +229,12 @@ export async function createProduct(input: CreateProductInput) {
     const description = input.description?.trim() || null;
     const price = Number(input.price);
     const type = resolveProductType(input.type);
+    const accessoryCategoryId = input.accessoryCategoryId?.trim();
     const normalizedImages = normalizeProductImages(input.images);
     const catalogItemIds = normalizeCatalogItemIds(input.catalogItemIds);
 
     if (!name) throw new Error("El nombre es obligatorio");
+    if (!accessoryCategoryId) throw new Error("Seleccioná un tipo de accesorio.");
     if (!Number.isFinite(price) || price <= 0) throw new Error("El precio debe ser mayor a cero");
     if (name.length > MAX_PRODUCT_NAME_LENGTH) throw new Error(`El nombre no puede superar ${MAX_PRODUCT_NAME_LENGTH} caracteres`);
     if (description && description.length > MAX_PRODUCT_DESCRIPTION_LENGTH) throw new Error(`La descripción no puede superar ${MAX_PRODUCT_DESCRIPTION_LENGTH} caracteres`);
@@ -241,6 +245,11 @@ export async function createProduct(input: CreateProductInput) {
     }
 
     await assertCatalogItemsExist(catalogItemIds);
+    const accessoryCategory = await prisma.accessoryCategory.findFirst({
+        where: { id: accessoryCategoryId, isActive: true },
+        select: { id: true },
+    });
+    if (!accessoryCategory) throw new Error("El tipo de accesorio elegido no está disponible.");
 
     try {
         const uploadedImages = await uploadProductImagesIfNeeded(normalizedImages);
@@ -254,6 +263,7 @@ export async function createProduct(input: CreateProductInput) {
             price: Math.round(price),
             imageUrl,
             type,
+            accessoryCategory: { connect: { id: accessoryCategoryId } },
             ...(catalogItemIds.length > 0
                 ? {
                     catalogItems: {
@@ -364,12 +374,14 @@ export async function updateProduct(id: string, input: CreateProductInput) {
     const description = input.description?.trim() || null;
     const price = Number(input.price);
     const type = resolveProductType(input.type);
+    const accessoryCategoryId = input.accessoryCategoryId?.trim();
     const hasImagesPayload = Array.isArray(input.images);
     const hasCatalogItemsPayload = Array.isArray(input.catalogItemIds);
     const normalizedImages = normalizeProductImages(input.images);
     const catalogItemIds = normalizeCatalogItemIds(input.catalogItemIds);
 
     if (!name) throw new Error("El nombre es obligatorio");
+    if (!accessoryCategoryId) throw new Error("Seleccioná un tipo de accesorio.");
     if (!Number.isFinite(price) || price <= 0) throw new Error("El precio debe ser mayor a cero");
     if (name.length > MAX_PRODUCT_NAME_LENGTH) throw new Error(`El nombre no puede superar ${MAX_PRODUCT_NAME_LENGTH} caracteres`);
     if (description && description.length > MAX_PRODUCT_DESCRIPTION_LENGTH) throw new Error(`La descripción no puede superar ${MAX_PRODUCT_DESCRIPTION_LENGTH} caracteres`);
@@ -390,6 +402,15 @@ export async function updateProduct(id: string, input: CreateProductInput) {
         if (!previousProduct) {
             throw new Error("Producto no encontrado");
         }
+
+        const accessoryCategory = await prisma.accessoryCategory.findFirst({
+            where: {
+                id: accessoryCategoryId,
+                OR: [{ isActive: true }, { id: previousProduct.accessoryCategoryId }],
+            },
+            select: { id: true },
+        });
+        if (!accessoryCategory) throw new Error("El tipo de accesorio elegido no está disponible.");
 
         const uploadedImages = hasImagesPayload
             ? await uploadProductImagesIfNeeded(normalizedImages)
@@ -415,6 +436,7 @@ export async function updateProduct(id: string, input: CreateProductInput) {
                         price: Math.round(price),
                         imageUrl,
                         type,
+                        accessoryCategory: { connect: { id: accessoryCategoryId } },
                         ...(hasCatalogItemsPayload
                             ? {
                                 catalogItems: {

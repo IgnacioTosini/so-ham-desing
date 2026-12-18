@@ -11,6 +11,7 @@ import {
     IoLogOutOutline,
     IoOpenOutline,
     IoSparklesOutline,
+    IoPricetagOutline,
 } from "react-icons/io5";
 
 const navItems = [
@@ -18,6 +19,7 @@ const navItems = [
     { href: "/admin/categories", label: "Categorías", icon: IoGridOutline, match: (path: string) => path.startsWith("/admin/categories") },
     { href: "/admin/catalog-items", label: "Insumos", icon: IoCubeOutline, match: (path: string) => path.startsWith("/admin/catalog-items") },
     { href: "/admin/products", label: "Productos", icon: IoAlbumsOutline, match: (path: string) => path.startsWith("/admin/products") },
+    { href: "/admin/accessory-types", label: "Tipos", icon: IoPricetagOutline, match: (path: string) => path.startsWith("/admin/accessory-types") },
     { href: "/admin/designs", label: "Diseños", icon: IoSparklesOutline, match: (path: string) => path.startsWith("/admin/designs") },
 ];
 

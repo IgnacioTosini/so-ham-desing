@@ -20,8 +20,7 @@ interface PieceDetailPageProps {
 
 const getProduct = cache(getProductById);
 
-const getTypeLabel = (type: string) => (type === "NECKLACE" ? "Collar" : "Pulsera");
-const getTypePluralLabel = (type: string) => (type === "NECKLACE" ? "collares" : "pulseras");
+const getTypePluralLabel = (name: string) => /[aeiouáéíóú]$/i.test(name) ? `${name.toLowerCase()}s` : `${name.toLowerCase()}es`;
 
 const formatPrice = (price: number) =>
     new Intl.NumberFormat("es-AR", {
@@ -52,8 +51,9 @@ export async function generateMetadata({ params }: PieceDetailPageProps): Promis
         };
     }
 
-    const title = `${product.name} | ${getTypeLabel(product.type)} artesanal`;
-    const description = product.description || `${getTypeLabel(product.type)} artesanal con piedras naturales de So Ham by Pato.`;
+    const typeLabel = product.accessoryCategory.name;
+    const title = `${product.name} | ${typeLabel} artesanal`;
+    const description = product.description || `${typeLabel} artesanal con piedras naturales de So Ham by Pato.`;
 
     return {
         title,
@@ -81,7 +81,7 @@ export default async function PieceDetailPage({ params }: PieceDetailPageProps) 
 
     if (!product) notFound();
 
-    const typeLabel = getTypeLabel(product.type);
+    const typeLabel = product.accessoryCategory.name;
     const whatsappUrl = buildWhatsappMessageCompletePiece({
         type: product.type,
         completedPiece: product,
@@ -236,20 +236,20 @@ export default async function PieceDetailPage({ params }: PieceDetailPageProps) 
             </section>
 
             <Suspense fallback={null}>
-                <RelatedProducts id={product.id} type={product.type} />
+                <RelatedProducts id={product.id} accessoryCategoryId={product.accessoryCategoryId} typeName={typeLabel} />
             </Suspense>
         </main>
     );
 }
 
-async function RelatedProducts({ id, type }: { id: string; type: "BRACELET" | "NECKLACE" }) {
-    const relatedProducts = await getRelatedProducts(id, type);
+async function RelatedProducts({ id, accessoryCategoryId, typeName }: { id: string; accessoryCategoryId: string; typeName: string }) {
+    const relatedProducts = await getRelatedProducts(id, accessoryCategoryId);
     return <>
             {relatedProducts.length > 0 && (
                 <section className="pieceDetailSection relatedPieces">
                     <div className="pieceDetailSectionHeader">
                         <p>También puede resonar con vos</p>
-                        <h2>Más {getTypePluralLabel(type)}</h2>
+                        <h2>Más {getTypePluralLabel(typeName)}</h2>
                     </div>
                     <div className="relatedPiecesGrid">
                         {relatedProducts.map((relatedProduct) => (
